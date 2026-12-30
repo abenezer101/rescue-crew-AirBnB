@@ -13,7 +13,7 @@
 | **Ticket Handling Rules** | [`docs/ticket_handling_rules.md`](docs/ticket_handling_rules.md) | Routing hierarchy, agent ownership, tool permissions, mandatory human escalation triggers, false-positive traps, comparable-home tests, and refund caps |
 | **Sorted 60 Lisbon Tickets** | [`docs/sorted_lisbon_tickets.md`](docs/sorted_lisbon_tickets.md) & [`data/sorted_tickets_summary.csv`](data/sorted_tickets_summary.csv) | Complete breakdown of all 60 tickets into **Safety (6)**, **Refund (20)**, and **Rebooking (34)** |
 | **AirCover Policy Ruling** | [`docs/aircover_rebooking_and_refund_rules.md`](docs/aircover_rebooking_and_refund_rules.md) | Official Policy & Payments ruling for the Lisbon Check-In Incident |
-| **Spec Kit Contract** | [`specs/constitution.md`](specs/constitution.md), [`specs/spec.md`](specs/spec.md), [`specs/plan.md`](specs/plan.md) | Non-negotiable principles, functional acceptance criteria, and Stage 2 implementation plan |
+| **Spec Kit Artifacts** | [`.specify/memory/constitution.md`](.specify/memory/constitution.md) & [`specs/001-ticket-handling-rules/`](specs/001-ticket-handling-rules/) | Official GitHub Spec Kit constitution, specification (`spec.md`), implementation plan (`plan.md`), research, data model, tool contracts, quickstart, and tasks (`tasks.md`) |
 | **Python Policy Engine** | [`src/rescue_crew/`](src/rescue_crew/) & [`tests/`](tests/) | Typed domain models, executable guardrails, deterministic 60-ticket sorter, and automated test suite |
 
 ---
@@ -59,10 +59,18 @@ rescue-crew-AirBnB/
 │   ├── aircover_rebooking_and_refund_rules.md
 │   ├── ticket_handling_rules.md
 │   └── sorted_lisbon_tickets.md
+├── .specify/
+│   └── memory/constitution.md
 ├── specs/
-│   ├── constitution.md
-│   ├── spec.md
-│   └── plan.md
+│   └── 001-ticket-handling-rules/
+│       ├── spec.md
+│       ├── plan.md
+│       ├── tasks.md
+│       ├── research.md
+│       ├── data-model.md
+│       ├── quickstart.md
+│       ├── checklists/requirements.md
+│       └── contracts/tool-contracts.md
 ├── src/rescue_crew/
 │   ├── __init__.py
 │   ├── models.py
