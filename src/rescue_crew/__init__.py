@@ -1,10 +1,18 @@
-"""Airbnb Rescue Crew — Stranded Guest Support Rules & Policy Engine."""
+"""Airbnb Rescue Crew — Stranded Guest Support Rules, Policy Engine, and FastMCP Server."""
 
+from rescue_crew.booking_store import BookingStore
+from rescue_crew.listings import (
+    DEFAULT_LISTINGS_CSV,
+    RankedComparableListing,
+    find_comparable_listings,
+    load_open_listings,
+)
 from rescue_crew.models import (
     AgentRole,
     ComparableHomeResult,
     GuestTicket,
     HumanEscalationReason,
+    ListingStatus,
     OpenListing,
     QualificationResult,
     SafetyCondition,
@@ -16,26 +24,33 @@ from rescue_crew.rules import (
     AGENT_ALLOWED_TOOLS,
     AGENT_FORBIDDEN_TOOLS,
     INCIDENT_UPLIFT_BUDGET_EUR,
+    LISBON_NEIGHBORING_DISTRICTS,
     MAX_PRICE_MULTIPLIER,
     PLANNING_AVERAGE_UPLIFT_EUR,
     calculate_uplift,
     check_qualification,
     evaluate_comparable_listing,
     is_tool_allowed_for_ticket,
+    neighborhood_distance_tier,
     validate_refund_request,
 )
 
 __all__ = [
     "AGENT_ALLOWED_TOOLS",
     "AGENT_FORBIDDEN_TOOLS",
+    "BookingStore",
     "ComparableHomeResult",
+    "DEFAULT_LISTINGS_CSV",
     "GuestTicket",
     "HumanEscalationReason",
     "INCIDENT_UPLIFT_BUDGET_EUR",
+    "LISBON_NEIGHBORING_DISTRICTS",
+    "ListingStatus",
     "MAX_PRICE_MULTIPLIER",
     "OpenListing",
     "PLANNING_AVERAGE_UPLIFT_EUR",
     "QualificationResult",
+    "RankedComparableListing",
     "SafetyCondition",
     "TicketType",
     "ToolName",
@@ -43,6 +58,9 @@ __all__ = [
     "calculate_uplift",
     "check_qualification",
     "evaluate_comparable_listing",
+    "find_comparable_listings",
     "is_tool_allowed_for_ticket",
+    "load_open_listings",
+    "neighborhood_distance_tier",
     "validate_refund_request",
 ]

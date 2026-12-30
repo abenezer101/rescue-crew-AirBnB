@@ -38,6 +38,7 @@ AGENT_ALLOWED_TOOLS: dict[AgentRole, frozenset[ToolName]] = {
         ToolName.READ_TICKET,
         ToolName.SEARCH_OPEN_LISTINGS,
         ToolName.HOLD_BOOKING,
+        ToolName.MESSAGE_HOST,
         ToolName.FLAG_CALLBACK,
     }),
     AgentRole.REFUND_SPECIALIST: frozenset({
@@ -56,6 +57,7 @@ AGENT_FORBIDDEN_TOOLS: dict[AgentRole, frozenset[ToolName]] = {
         ToolName.HOLD_BOOKING,
         ToolName.ISSUE_REFUND,
         ToolName.SEARCH_OPEN_LISTINGS,
+        ToolName.MESSAGE_HOST,
     }),
     AgentRole.REBOOKING_SPECIALIST: frozenset({
         ToolName.ISSUE_REFUND,
@@ -91,6 +93,38 @@ _HOST_UNREACHABLE_PATTERNS = (
 )
 
 
+# Geographic adjacency across the 10 Lisbon neighborhoods in the incident dataset
+LISBON_NEIGHBORING_DISTRICTS: dict[str, frozenset[str]] = {
+    "alfama": frozenset({"graca", "baixa"}),
+    "baixa": frozenset({"alfama", "graca", "chiado", "bairro alto"}),
+    "chiado": frozenset({"baixa", "bairro alto", "principe real", "estrela"}),
+    "bairro alto": frozenset({"chiado", "principe real", "baixa", "estrela"}),
+    "principe real": frozenset({"bairro alto", "chiado", "estrela"}),
+    "estrela": frozenset({"principe real", "bairro alto", "chiado", "alcantara"}),
+    "alcantara": frozenset({"estrela", "belem"}),
+    "belem": frozenset({"alcantara"}),
+    "graca": frozenset({"alfama", "baixa"}),
+    "parque das nacoes": frozenset({"graca", "alfama"}),
+}
+
+
+def neighborhood_distance_tier(original_neighborhood: str, candidate_neighborhood: str) -> int:
+    """Rank neighborhood proximity per AirCover policy (preference, not pass/fail).
+
+    Returns:
+        0: Same Lisbon neighborhood
+        1: Neighbouring Lisbon neighborhood
+        2: Other Lisbon neighborhood
+    """
+    orig = original_neighborhood.strip().lower()
+    cand = candidate_neighborhood.strip().lower()
+    if orig == cand:
+        return 0
+    if cand in LISBON_NEIGHBORING_DISTRICTS.get(orig, frozenset()):
+        return 1
+    return 2
+
+
 def is_tool_allowed_for_ticket(
     ticket_type: TicketType,
     agent_role: AgentRole,
@@ -98,13 +132,15 @@ def is_tool_allowed_for_ticket(
 ) -> bool:
     """Enforce hard safety and least-privilege tool restrictions.
 
-    On a SAFETY ticket, `issue_refund` and `hold_booking` are unconditionally forbidden;
-    the only booking/action tool permitted is `handoff_to_safety_agent`.
+    On a SAFETY ticket, `issue_refund`, `hold_booking`, `search_open_listings`, and
+    `message_host` are unconditionally forbidden; the only action tool permitted is
+    `handoff_to_safety_agent`.
     """
     if ticket_type == TicketType.SAFETY and tool in {
         ToolName.ISSUE_REFUND,
         ToolName.HOLD_BOOKING,
         ToolName.SEARCH_OPEN_LISTINGS,
+        ToolName.MESSAGE_HOST,
     }:
         return False
 

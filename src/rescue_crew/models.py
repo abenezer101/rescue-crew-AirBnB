@@ -32,6 +32,7 @@ class ToolName(str, Enum):
     SEARCH_OPEN_LISTINGS = "search_open_listings"
     HOLD_BOOKING = "hold_booking"
     ISSUE_REFUND = "issue_refund"
+    MESSAGE_HOST = "message_host"
     HANDOFF_TO_SAFETY_AGENT = "handoff_to_safety_agent"
     FLAG_CALLBACK = "flag_callback"
 
@@ -102,18 +103,21 @@ class GuestTicket:
 
 @dataclass(frozen=True)
 class OpenListing:
-    """Represents one row from airbnb_lisbon_open_listings_2026-11-16.csv."""
+    """Represents one row from airbnb_lisbon_open_listings_2026-11-16.csv (12 columns)."""
 
     listing_id: str
     title: str
     neighborhood: str
-    property_type: str
     bedrooms: int
     max_guests: int
     available_from: date
     available_to: date
     nightly_price: Decimal
     status: ListingStatus
+    host_id: str = ""
+    instant_book: bool = False
+    rating: Decimal | None = None
+    property_type: str = ""
 
 
 @dataclass(frozen=True)
