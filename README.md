@@ -24,7 +24,7 @@
 
 ### Key Claude Code / Agent Instruction Excerpt
 
-> Build a FastMCP server (`src/rescue_crew/mcp_server.py`) with six booking tools (`lookup_reservation`, `search_open_homes`, `hold_booking`, `issue_refund`, `message_host`, `handoff_to_safety_agent`) backed by the real 60 Lisbon stranded guest tickets (`data/airbnb_lisbon_stranded_guest_tickets_2026-11-16.csv`) and the 450-row Lisbon Open Listings Export (`data/airbnb_lisbon_open_listings_2026-11-16.csv`). Describe every tool plainly from `docs/ticket_handling_rules.md` and `docs/aircover_rebooking_and_refund_rules.md`, enforce the Safety Priority Gate programmatically so `hold_booking`, `issue_refund`, `search_open_homes`, and `message_host` are strictly blocked on safety tickets prior to Trust & Safety hand-off, enforce all five comparable-home tests (including exact `<= 1.20 * nightly_price` and `status == available`) with same/neighbouring Lisbon neighborhood preference ranking, enforce exact `[EUR 0.01, total_paid]` refund bounds with zero goodwill add-ons, and enforce one remedy per stay and the EUR 9,000 incident uplift budget.
+> Build a FastMCP server (`src/rescue_crew/mcp_server.py`) with six booking tools (`lookup_reservation`, `search_open_homes`, `hold_booking`, `issue_refund`, `message_host`, `handoff_to_safety_agent`) on the real 60 Lisbon stranded guest tickets and the 450-row Lisbon Open Listings Export (16 Nov 2026). Describe each tool directly from `docs/ticket_handling_rules.md` so that `hold_booking` and `issue_refund` explicitly state they are never used on a safety ticket before live Trust & Safety hand-off, `search_open_homes` enforces all five comparable-home rules (`status == available`, uninterrupted dates, `max_guests`, `bedrooms`, `<= 1.20 * nightly_price`), `issue_refund` enforces exact `total_paid` caps with zero goodwill add-ons, and every booking action enforces one remedy per stay and the EUR 9,000 incident uplift budget.
 
 ### Printed FastMCP Tool List
 
@@ -47,17 +47,9 @@ Rescue Crew FastMCP Server — Registered Booking Tools (6):
    Immediately escalate a stranded guest ticket to a live Trust & Safety human specialist.
 ```
 
-### Audit Note: Comparing `issue_refund` Against Our Ticket Handling Rules
+### Tool Description Audit Note (Checked & Tightened)
 
-When auditing the `issue_refund` tool description against **Section 3 (Safety Escalation)** and **Section 6 (Refund Specialist Rules)** of [`docs/ticket_handling_rules.md`](docs/ticket_handling_rules.md):
-
-- **What was checked:**
-  1. Refund cap (`EUR 0.01` to exact `total_paid`, never `nightly_price * nights`, and zero goodwill/inconvenience additions).
-  2. One remedy per stay (closing the reservation and forbidding refunds on stays already rebooked).
-  3. Safety override (forbidding `issue_refund` before live Trust & Safety hand-off even when `guest_requested == "refund"`).
-- **What was changed / tightened:**
-  - A generic refund description (*"Issue a refund up to the booking price"*) would expose agents to two real Lisbon traps: over-refunding promo-discounted **`LIS-TKT-0028`** (`4 × EUR 120.00 = EUR 480.00` instead of `total_paid = EUR 432.00`), and auto-refunding safety tickets **`LIS-TKT-0007`** (bleeding knee) and **`LIS-TKT-0034`** (followed from metro) simply because those guests asked only for money.
-  - We tightened the `issue_refund` FastMCP docstring—and mirrored it programmatically in `BookingStore.issue_refund`—to explicitly name **`exact total_paid`** (honoring promo discounts like `LIS-TKT-0028`), prohibit goodwill add-ons, state the **one-remedy-per-stay** lock, and explicitly forbid calling `issue_refund` on any safety ticket before `handoff_to_safety_agent` even when the guest asks only for a refund.
+**Tightened `issue_refund`:** Changed its description from a generic booking-price refund to explicitly state it is **strictly forbidden on any safety ticket before Trust & Safety hand-off—even when the guest asks only for a refund (`LIS-TKT-0007`, `LIS-TKT-0034`)**—and strictly capped at **exact `total_paid`** (honoring promo discounts like `LIS-TKT-0028` at EUR 432.00 rather than EUR 480.00, with zero goodwill add-ons and one remedy per stay). Both limits are also enforced programmatically in `src/rescue_crew/booking_store.py`.
 
 ---
 
