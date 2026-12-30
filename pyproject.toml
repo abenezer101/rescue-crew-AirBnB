@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rescue-crew"
+version = "0.1.0"
+description = "Airbnb Rescue Crew — Stranded Guest Support ticket handling rules, policy engine, and multi-agent foundation for the Lisbon Check-In Incident."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+rescue-crew-sort = "rescue_crew.tickets:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rescue_crew"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
