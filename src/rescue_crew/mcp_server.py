@@ -47,7 +47,7 @@ def create_server(
     @mcp.tool()
     def search_open_homes(
         ticket_or_reservation_id: str,
-        max_results: int = 10,
+        max_results: int = 2,
     ) -> dict[str, Any]:
         """Search the 450 open Lisbon listings for comparable replacement homes under AirCover rules.
 

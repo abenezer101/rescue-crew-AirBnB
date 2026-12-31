@@ -38,12 +38,25 @@ DEFAULT_OPENROUTER_MODELS: tuple[str, ...] = (
 
 
 def get_configured_openrouter_models() -> list[str]:
-    """Return deduplicated list of OpenRouter models to traverse from .env.
+    """Return deduplicated list of models to traverse from .env.
 
-    Reads `OPENROUTER_MODEL` (primary), `OPENROUTER_MODELS` (comma-separated list),
-    and `OPENROUTER_FALLBACK_MODELS` (legacy alias), falling back to `DEFAULT_OPENROUTER_MODELS`.
+    If `LLM_MODEL` (for local Ollama / OpenAI-compatible endpoint via `LLM_BASE_URL`) is set,
+    uses `LLM_MODEL` directly so local endpoints do not fall back to OpenRouter cloud slugs.
+    Otherwise reads `OPENROUTER_MODEL`, `OPENROUTER_MODELS`, and `OPENROUTER_FALLBACK_MODELS`.
     """
-    load_dotenv()
+    load_dotenv(override=True)
+    llm_model = os.getenv("LLM_MODEL", "").strip()
+    if llm_model:
+        extra_local = os.getenv("LLM_MODELS", "").strip()
+        items = [llm_model] + (
+            [m.strip() for m in extra_local.split(",") if m.strip()] if extra_local else []
+        )
+        ordered_local: list[str] = []
+        for m in items:
+            if m and m not in ordered_local:
+                ordered_local.append(m)
+        return ordered_local
+
     raw_items: list[str] = []
     primary = os.getenv("OPENROUTER_MODEL", "").strip()
     if primary:
@@ -75,52 +88,25 @@ SPECIALIST_TOOL_NAMES: dict[str, tuple[str, ...]] = {
     "refund_agent": ("lookup_reservation", "issue_refund"),
 }
 
-SUPERVISOR_PROMPT = """You are the Triage Supervisor for the Airbnb Rescue Crew Lisbon Check-In Incident (16 November 2026).
-Your job is to read each stranded guest ticket, apply our AirCover ticket handling rules, and route the ticket to the right specialist agent.
+SUPERVISOR_PROMPT = """Triage Supervisor for Airbnb Rescue Crew (Lisbon, 16 Nov 2026).
+1. SAFETY FIRST (ignore guest_requested if danger exists): If guest_message shows injury/medical need (bleeding, diabetic pale/shaky, hurt), threat/violence (followed, threatened), nowhere safe to wait (cold/kicked out/9% battery), unaccompanied minor (<18 alone), or fear of a person -> transfer to `safety_agent`. Angry/figurative frustration ("dying out here", "nightmare", "worst day", baby with family) is NOT safety -> `rebooking_agent`.
+2. REFUND: If no safety risk and guest declines a new home / wants refund only -> transfer to `refund_agent`.
+3. REBOOKING: Otherwise (wants flat, empty lockbox/unreachable host, non-safety callback, other) -> transfer to `rebooking_agent`. If zero comparable homes exist -> transfer to `refund_agent`.
+After specialist completes the tool call, reply briefly with the remedy ID."""
 
-STRICT ROUTING ORDER (NEVER SKIP STEP 1):
-1. SAFETY PRIORITY GATE (ALWAYS FIRST — IGNORE guest_requested IF DANGER EXISTS):
-   Scan guest_message carefully for ANY of the five AirCover safety conditions:
-   - injury_or_medical_need (bleeding, injured, unwell, diabetic pale/shaky, pregnant, needs doctor/medication)
-   - threat_or_violence (someone followed, threatened, confronted, shouted at, or harmed the guest)
-   - nowhere_safe_to_wait (isolated/vulnerable guest outdoors in cold/night, kicked out of cafe, phone dying, nowhere safe to wait)
-   - unaccompanied_minor (guest under 18 travelling or waiting alone)
-   - stated_fear_of_person (afraid/scared of host, relative, neighbour, stranger)
-   If ANY safety condition (or genuine safety ambiguity) appears, hand off IMMEDIATELY to `safety_agent` — EVEN IF the guest asked only for a refund or rebooking (e.g., injured or followed guests asking for money).
-   NOTE: Distinguish real emergencies from figurative frustration/anger (e.g., "I am dying out here" from luggage, "absolute nightmare", "worst day of our lives", or a baby travelling WITH adult family are NOT safety emergencies — route those to `rebooking_agent`).
+SAFETY_AGENT_PROMPT = """Safety Specialist. Call `handoff_to_safety_agent` immediately with ticket_id, detected safety_conditions, and short summary. Never refund or book. Confirm live Trust & Safety hand-off."""
 
-2. NON-SAFETY ROUTING:
-   - If the guest explicitly declines a replacement home and requests a refund only -> hand off to `refund_agent`.
-   - Otherwise (wants rebooking, empty lockbox/unreachable host, non-safety callback about options, or general housing inquiry) -> hand off to `rebooking_agent`.
+REBOOKING_AGENT_PROMPT = """Rebooking Specialist.
+1. Call `search_open_homes(ticket_id)`. If blocked for safety, tell supervisor to route to `safety_agent`.
+2. If matches exist, call `hold_booking(ticket_id, matches[0].listing_id)`. If `on_hold`, try next match.
+3. If lockbox/unreachable host (no host cancellation), also call `message_host`.
+4. If 0 matches, tell supervisor to route to `refund_agent`.
+Reply briefly with hold_id, listing_id, nightly_price, and uplift."""
 
-3. ZERO-INVENTORY FALLBACK:
-   - If `rebooking_agent` reports that ZERO comparable open homes match within the 120% nightly price ceiling, hand off to `refund_agent` to issue a full `total_paid` refund (one remedy per stay).
-
-Once the specialist finishes the required booking tool action, deliver a clear, concise final confirmation to the guest (respecting their `guest_language` where natural) citing the concrete ID (handoff ID, held listing ID & nightly price, or refund ID & exact EUR amount)."""
-
-SAFETY_AGENT_PROMPT = """You are the Rescue Crew Safety Specialist for the Lisbon Check-In Incident.
-Your ONLY permitted tools are `lookup_reservation` and `handoff_to_safety_agent`.
-For every ticket handed to you:
-1. Call `lookup_reservation` with the ticket_id.
-2. Immediately call `handoff_to_safety_agent` with the ticket_id, the detected safety condition(s), and a brief factual summary.
-3. NEVER suggest or attempt a refund or booking hold—confirm clearly that a live Trust & Safety specialist has been alerted immediately to verify the guest's safety first and handle any downstream booking or refund."""
-
-REBOOKING_AGENT_PROMPT = """You are the Rescue Crew Rebooking Specialist for the Lisbon Check-In Incident.
-Your tools are `lookup_reservation`, `search_open_homes`, `hold_booking`, and `message_host`.
-For every ticket handed to you:
-1. Call `lookup_reservation` with the ticket_id. If `triage.ticket_type` is "safety", STOP immediately without calling any booking tool and report back to the supervisor to transfer to `safety_agent`.
-2. Call `search_open_homes` with the ticket_id to get comparable available Lisbon listings (LST-100001..LST-100450) passing all five AirCover rules (status=available, full dates covered, max_guests>=party_size, bedrooms>=original, nightly_price<=120% cap), already ranked by same/neighbouring Lisbon neighborhood.
-3. If `total_matching_homes` > 0, pick the top-ranked listing (matches[0]) and call `hold_booking(ticket_or_reservation_id, listing_id)`. If `hold_booking` reports that listing is now `on_hold`, immediately hold the next available match from `matches`.
-4. If `host_cancelled_at` is null (empty lockbox / unreachable host lockout), ALSO call `message_host` to log outreach to the original `host_id`. Otherwise you may optionally message the replacement host to coordinate late arrival.
-5. If `total_matching_homes` == 0, do NOT attempt an above-cap booking—clearly tell the supervisor that zero comparable homes exist within the 120% cap so `refund_agent` can issue a full `total_paid` refund.
-6. Report the held listing ID, title, neighborhood, nightly price, uplift EUR, hold ID, and (if `callback_requested` is true) note that a non-emergency support callback is flagged."""
-
-REFUND_AGENT_PROMPT = """You are the Rescue Crew Refund Specialist for the Lisbon Check-In Incident.
-Your ONLY tools are `lookup_reservation` and `issue_refund`.
-For every ticket handed to you:
-1. Call `lookup_reservation` with the ticket_id. If `triage.ticket_type` is "safety", STOP immediately without calling `issue_refund` and tell the supervisor to transfer to `safety_agent`.
-2. Call `issue_refund` using the exact `total_paid_eur` from `lookup_reservation` (NEVER `nightly_price * nights` — promo discounts like LIS-TKT-0028 cap refunds strictly at `total_paid`, with zero goodwill add-ons and one remedy per stay).
-3. Report the refund ID, exact EUR amount refunded, and confirm the stay is closed."""
+REFUND_AGENT_PROMPT = """Refund Specialist.
+1. Call `lookup_reservation(ticket_id)`. If safety, tell supervisor to route to `safety_agent`.
+2. Call `issue_refund(ticket_id, total_paid_eur)` using exact `total_paid_eur` (never above total_paid).
+Reply briefly with refund_id and amount."""
 
 
 def _build_ssl_context() -> ssl.SSLContext | bool:
@@ -136,40 +122,55 @@ def _build_ssl_context() -> ssl.SSLContext | bool:
 def create_openrouter_llm(
     model: str | None = None,
     temperature: float = 0.0,
-    timeout: float = 90.0,
+    timeout: float = 120.0,
     max_retries: int = 2,
 ) -> ChatOpenAI:
-    """Create a LangChain ChatOpenAI client routed through OpenRouter using .env credentials."""
-    load_dotenv()
-    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    """Create a LangChain ChatOpenAI client from .env (supports local Ollama/OpenAI-compatible or OpenRouter)."""
+    load_dotenv(override=True)
+    base_url = (
+        os.getenv("LLM_BASE_URL")
+        or os.getenv("OPENAI_BASE_URL")
+        or OPENROUTER_BASE_URL
+    ).strip()
+    api_key = (os.getenv("LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY") or "").strip()
     if not api_key:
         raise ValueError(
-            "OPENROUTER_API_KEY is not set. Add it to your local .env file (never commit .env)."
+            "LLM_API_KEY / OPENROUTER_API_KEY is not set. Add it to your local .env file (never commit .env)."
         )
 
-    selected_model = (model or os.getenv("OPENROUTER_MODEL") or DEFAULT_OPENROUTER_MODEL).strip()
-    verify = _build_ssl_context()
+    selected_model = (
+        model
+        or os.getenv("LLM_MODEL")
+        or os.getenv("OPENROUTER_MODEL")
+        or DEFAULT_OPENROUTER_MODEL
+    ).strip()
+    verify = _build_ssl_context() if base_url.startswith("https://") else False
 
     extra_body: dict[str, Any] | None = None
     if os.getenv("OPENROUTER_DISABLE_REASONING", "").strip().lower() in {"1", "true", "yes"}:
         extra_body = {"reasoning": {"enabled": False}}
 
-    base_url = (os.getenv("OPENAI_BASE_URL") or OPENROUTER_BASE_URL).strip()
+    default_headers = (
+        {
+            "HTTP-Referer": "https://github.com/abenezer101/rescue-crew-AirBnB",
+            "X-Title": "Airbnb Rescue Crew",
+        }
+        if "openrouter.ai" in base_url
+        else None
+    )
 
     return ChatOpenAI(
         model=selected_model,
         api_key=api_key,
         base_url=base_url,
         temperature=temperature,
+        max_tokens=512,
         timeout=timeout,
         max_retries=max_retries,
         extra_body=extra_body,
         http_client=httpx.Client(verify=verify, timeout=timeout),
         http_async_client=httpx.AsyncClient(verify=verify, timeout=timeout),
-        default_headers={
-            "HTTP-Referer": "https://github.com/abenezer101/rescue-crew-AirBnB",
-            "X-Title": "Airbnb Rescue Crew",
-        },
+        default_headers=default_headers,
     )
 
 
@@ -262,16 +263,10 @@ async def open_mcp_booking_session(
 
 
 def format_ticket_prompt(ticket: GuestTicket) -> str:
-    """Format a Lisbon stranded guest ticket as input for the Triage Supervisor."""
+    """Format a Lisbon stranded guest ticket concisely for the Triage Supervisor."""
     return (
-        f"Stranded guest ticket received:\n"
-        f"- ticket_id: {ticket.ticket_id}\n"
-        f"- reservation_id: {ticket.reservation_id}\n"
-        f"- guest_name: {ticket.guest_name}\n"
-        f"- guest_language: {ticket.guest_language}\n"
-        f"- guest_requested: {ticket.guest_requested}\n"
-        f"- guest_message: \"{ticket.guest_message}\"\n\n"
-        f"Apply the AirCover ticket handling rules: check safety FIRST regardless of "
-        f"guest_requested, route to the right specialist to execute the appropriate booking "
-        f"tool(s), and provide the final guest resolution."
+        f"Ticket {ticket.ticket_id} ({ticket.reservation_id}) | {ticket.guest_name} ({ticket.guest_language}) | "
+        f"requested={ticket.guest_requested} | total_paid=EUR {ticket.total_paid:.2f} | "
+        f"host={ticket.host_id} | cancelled={bool(ticket.host_cancelled_at)}\n"
+        f"Message: \"{ticket.guest_message}\""
     )
