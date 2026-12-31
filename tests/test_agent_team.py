@@ -37,13 +37,17 @@ class TestAgentTeamAndMCPWiring(unittest.TestCase):
         import os
         from unittest.mock import patch
 
-        with patch.dict(
-            os.environ,
-            {
-                "OPENROUTER_MODEL": "model-a:free",
-                "OPENROUTER_MODELS": "model-a:free, model-b:free, model-c:free, model-b:free",
-            },
-            clear=False,
+        with (
+            patch("rescue_crew.agent_team.load_dotenv"),
+            patch.dict(
+                os.environ,
+                {
+                    "LLM_MODEL": "",
+                    "OPENROUTER_MODEL": "model-a:free",
+                    "OPENROUTER_MODELS": "model-a:free, model-b:free, model-c:free, model-b:free",
+                },
+                clear=False,
+            ),
         ):
             models = get_configured_openrouter_models()
             self.assertEqual(models[:3], ["model-a:free", "model-b:free", "model-c:free"])
