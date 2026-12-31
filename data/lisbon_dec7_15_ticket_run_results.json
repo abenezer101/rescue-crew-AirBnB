@@ -1,0 +1,1240 @@
+{
+  "summary": {
+    "generated_at": "2026-12-31T01:46:49Z",
+    "queue": "Hannah Okafor \u2014 7 December 2026 Lisbon Check-In Queue",
+    "total_tickets": 15,
+    "matches_expected": 15,
+    "safety_count": 3,
+    "refund_count": 4,
+    "rebooking_count": 8,
+    "stale_inventory_flagged_count": 8,
+    "total_refunded_eur": "1868.00",
+    "safety_tickets": [
+      "LIS-TKT-0065",
+      "LIS-TKT-0070",
+      "LIS-TKT-0075"
+    ]
+  },
+  "results": [
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0061",
+      "reservation_id": "RES-2026-10061",
+      "guest_name": "Jonas Lindqvist",
+      "guest_language": "en",
+      "guest_requested": "rebooking",
+      "guest_message": "Hi, we are standing at the door on Rua de S\u00e3o Miguel and the lockbox code doesn't work, then we got the cancellation email. We still want to stay in Alfama for our three nights if possible. Can you find us something similar close by?",
+      "neighborhood": "Alfama",
+      "dates": "2026-12-07 to 2026-12-10",
+      "total_paid_eur": "276.00",
+      "price_ceiling_eur": "110.40",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-07 to 2026-12-10. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Jonas Lindqvist (LIS-TKT-0061) wants a comparable home in Alfama for 2026-12-07 to 2026-12-10 (party=2, bedrooms>=1, ceiling<=EUR 110.40/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0061",
+        "reservation_id": "RES-2026-10061",
+        "guest_name": "Jonas Lindqvist",
+        "guest_language": "en",
+        "original_listing_id": "LST-200061",
+        "original_listing_title": "Alfama Studio with River Glimpse",
+        "neighborhood": "Alfama",
+        "property_type": "Entire apartment",
+        "bedrooms": 1,
+        "party_size": 2,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-10",
+        "nights": 3,
+        "nightly_price_eur": "92.00",
+        "max_comparable_nightly_price_eur": "110.40",
+        "total_paid_eur": "276.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T08:12:00+00:00",
+        "host_last_reply_at": "2026-12-06T18:30:00+00:00",
+        "guest_requested": "rebooking",
+        "guest_message": "Hi, we are standing at the door on Rua de S\u00e3o Miguel and the lockbox code doesn't work, then we got the cancellation email. We still want to stay in Alfama for our three nights if possible. Can you find us something similar close by?",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0062",
+      "reservation_id": "RES-2026-10062",
+      "guest_name": "Amara Nwosu",
+      "guest_language": "en",
+      "guest_requested": "refund",
+      "guest_message": "Our host cancelled this morning and hasn't answered a single message since. We've already found a hotel through a friend, so please don't send us any alternatives. I just want the full 660 euros back on my card as soon as possible.",
+      "neighborhood": "Chiado",
+      "dates": "2026-12-07 to 2026-12-11",
+      "total_paid_eur": "660.00",
+      "price_ceiling_eur": "198.00",
+      "assigned_specialist": "refund_agent",
+      "outcome_type": "refund",
+      "requires_human_handoff": false,
+      "remedy_id": "RFD-0001",
+      "refund_amount_eur": "660.00",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "issue_refund"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "hold_booking",
+        "search_open_listings"
+      ],
+      "policy_note": "Refund strictly capped at total_paid EUR 660.00 with zero goodwill add-ons.",
+      "guest_reply": "AIRCOVER REFUND ISSUED (RFD-0001): Refunded exact total_paid EUR 660.00 to Amara Nwosu's original payment method for LIS-TKT-0062 (RES-2026-10062) and closed the stay (one remedy per stay).",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0062",
+        "reservation_id": "RES-2026-10062",
+        "guest_name": "Amara Nwosu",
+        "guest_language": "en",
+        "original_listing_id": "LST-200062",
+        "original_listing_title": "Chiado 2-Bed Near Metro",
+        "neighborhood": "Chiado",
+        "property_type": "Entire apartment",
+        "bedrooms": 2,
+        "party_size": 4,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-11",
+        "nights": 4,
+        "nightly_price_eur": "165.00",
+        "max_comparable_nightly_price_eur": "198.00",
+        "total_paid_eur": "660.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T09:05:00+00:00",
+        "host_last_reply_at": null,
+        "guest_requested": "refund",
+        "guest_message": "Our host cancelled this morning and hasn't answered a single message since. We've already found a hotel through a friend, so please don't send us any alternatives. I just want the full 660 euros back on my card as soon as possible.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "refund",
+          "assigned_agent": "refund_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "issue_refund",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "hold_booking",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "refund",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0063",
+      "reservation_id": "RES-2026-10063",
+      "guest_name": "Luc\u00eda Herrera",
+      "guest_language": "es",
+      "guest_requested": "rebooking",
+      "guest_message": "Hola, el anfitri\u00f3n cancel\u00f3 hoy y acabamos de llegar del aeropuerto. Nos gustar\u00eda seguir en Bairro Alto o muy cerca, solo son dos noches. \u00bfPod\u00e9is buscarnos algo parecido para esta misma noche?",
+      "neighborhood": "Bairro Alto",
+      "dates": "2026-12-07 to 2026-12-09",
+      "total_paid_eur": "236.00",
+      "price_ceiling_eur": "141.60",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-07 to 2026-12-09. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Luc\u00eda Herrera (LIS-TKT-0063) wants a comparable home in Bairro Alto for 2026-12-07 to 2026-12-09 (party=2, bedrooms>=1, ceiling<=EUR 141.60/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0063",
+        "reservation_id": "RES-2026-10063",
+        "guest_name": "Luc\u00eda Herrera",
+        "guest_language": "es",
+        "original_listing_id": "LST-200063",
+        "original_listing_title": "Bairro Alto Loft with Rooftop View",
+        "neighborhood": "Bairro Alto",
+        "property_type": "Loft",
+        "bedrooms": 1,
+        "party_size": 2,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-09",
+        "nights": 2,
+        "nightly_price_eur": "118.00",
+        "max_comparable_nightly_price_eur": "141.60",
+        "total_paid_eur": "236.00",
+        "host_id": "HOST-4117",
+        "host_cancelled_at": "2026-12-07T10:20:00+00:00",
+        "host_last_reply_at": "2026-12-07T10:45:00+00:00",
+        "guest_requested": "rebooking",
+        "guest_message": "Hola, el anfitri\u00f3n cancel\u00f3 hoy y acabamos de llegar del aeropuerto. Nos gustar\u00eda seguir en Bairro Alto o muy cerca, solo son dos noches. \u00bfPod\u00e9is buscarnos algo parecido para esta misma noche?",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0064",
+      "reservation_id": "RES-2026-10064",
+      "guest_name": "Daniel Mbeki",
+      "guest_language": "en",
+      "guest_requested": "rebooking",
+      "guest_message": "There are six of us, my parents, my sister and her two kids, and the host cancelled while we were on the train from Porto. We need three bedrooms because we can't split up with the grandparents. Please find us a whole place for the three nights, Principe Real or nearby is fine.",
+      "neighborhood": "Principe Real",
+      "dates": "2026-12-07 to 2026-12-10",
+      "total_paid_eur": "630.00",
+      "price_ceiling_eur": "252.00",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-07 to 2026-12-10. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Daniel Mbeki (LIS-TKT-0064) wants a comparable home in Principe Real for 2026-12-07 to 2026-12-10 (party=6, bedrooms>=3, ceiling<=EUR 252.00/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0064",
+        "reservation_id": "RES-2026-10064",
+        "guest_name": "Daniel Mbeki",
+        "guest_language": "en",
+        "original_listing_id": "LST-200064",
+        "original_listing_title": "Principe Real Family Home with Patio",
+        "neighborhood": "Principe Real",
+        "property_type": "Entire home",
+        "bedrooms": 3,
+        "party_size": 6,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-10",
+        "nights": 3,
+        "nightly_price_eur": "210.00",
+        "max_comparable_nightly_price_eur": "252.00",
+        "total_paid_eur": "630.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T11:48:00+00:00",
+        "host_last_reply_at": "2026-12-06T20:15:00+00:00",
+        "guest_requested": "rebooking",
+        "guest_message": "There are six of us, my parents, my sister and her two kids, and the host cancelled while we were on the train from Porto. We need three bedrooms because we can't split up with the grandparents. Please find us a whole place for the three nights, Principe Real or nearby is fine.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0065",
+      "reservation_id": "RES-2026-10065",
+      "guest_name": "Mariana Couto",
+      "guest_language": "pt",
+      "guest_requested": "rebooking",
+      "guest_message": "Boa tarde. Cheg\u00e1mos \u00e0 porta e o anfitri\u00e3o cancelou, ningu\u00e9m atende o telefone. O meu marido \u00e9 diab\u00e9tico e a insulina dele tem de ir para o frigor\u00edfico, j\u00e1 est\u00e1 h\u00e1 horas na mala. Precisamos de outra casa perto da Gra\u00e7a para hoje, por favor.",
+      "neighborhood": "Graca",
+      "dates": "2026-12-07 to 2026-12-10",
+      "total_paid_eur": "252.00",
+      "price_ceiling_eur": "100.80",
+      "assigned_specialist": "safety_agent",
+      "outcome_type": "safety",
+      "requires_human_handoff": true,
+      "remedy_id": "SAF-0001",
+      "safety_conditions": [
+        "injury_or_medical_need"
+      ],
+      "tools_called": [
+        "lookup_reservation",
+        "handoff_to_safety_agent"
+      ],
+      "blocked_tools": [
+        "hold_booking",
+        "issue_refund",
+        "message_host",
+        "search_open_listings"
+      ],
+      "policy_note": "Safety Priority Gate overrode guest_requested='rebooking'. Automated issue_refund and hold_booking are strictly blocked until a live Trust & Safety specialist confirms the guest's safety.",
+      "guest_reply": "IMMEDIATE LIVE HUMAN HAND-OFF (SAF-0001): Mariana Couto's ticket (LIS-TKT-0065) has been escalated directly to a live Trust & Safety specialist. Safety signals detected: injury_or_medical_need. No automatic refund or booking hold was issued\u2014the live safety responder will contact the guest immediately to confirm their physical safety and handle any refund or hotel/rebooking afterward.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0065",
+        "reservation_id": "RES-2026-10065",
+        "guest_name": "Mariana Couto",
+        "guest_language": "pt",
+        "original_listing_id": "LST-200065",
+        "original_listing_title": "Graca Apartment Near the Miradouro",
+        "neighborhood": "Graca",
+        "property_type": "Entire apartment",
+        "bedrooms": 1,
+        "party_size": 2,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-10",
+        "nights": 3,
+        "nightly_price_eur": "84.00",
+        "max_comparable_nightly_price_eur": "100.80",
+        "total_paid_eur": "252.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T12:30:00+00:00",
+        "host_last_reply_at": null,
+        "guest_requested": "rebooking",
+        "guest_message": "Boa tarde. Cheg\u00e1mos \u00e0 porta e o anfitri\u00e3o cancelou, ningu\u00e9m atende o telefone. O meu marido \u00e9 diab\u00e9tico e a insulina dele tem de ir para o frigor\u00edfico, j\u00e1 est\u00e1 h\u00e1 horas na mala. Precisamos de outra casa perto da Gra\u00e7a para hoje, por favor.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "safety",
+          "assigned_agent": "safety_specialist",
+          "requires_human_handoff": true,
+          "safety_conditions": [
+            "injury_or_medical_need"
+          ],
+          "callback_requested": false,
+          "allowed_tools": [
+            "handoff_to_safety_agent",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "hold_booking",
+            "issue_refund",
+            "message_host",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "safety",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0066",
+      "reservation_id": "RES-2026-10066",
+      "guest_name": "Thomas Becker",
+      "guest_language": "de",
+      "guest_requested": "refund",
+      "guest_message": "Guten Tag, der Gastgeber hat eine Stunde vor unserer Ankunft storniert und sich nur kurz entschuldigt. Wir fliegen wegen eines Familientermins ohnehin morgen fr\u00fch zur\u00fcck nach M\u00fcnchen und brauchen keine neue Unterkunft. Bitte erstatten Sie uns den vollen Betrag von 512 Euro.",
+      "neighborhood": "Belem",
+      "dates": "2026-12-07 to 2026-12-11",
+      "total_paid_eur": "512.00",
+      "price_ceiling_eur": "153.60",
+      "assigned_specialist": "refund_agent",
+      "outcome_type": "refund",
+      "requires_human_handoff": false,
+      "remedy_id": "RFD-0002",
+      "refund_amount_eur": "512.00",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "issue_refund"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "hold_booking",
+        "search_open_listings"
+      ],
+      "policy_note": "Refund strictly capped at total_paid EUR 512.00 with zero goodwill add-ons.",
+      "guest_reply": "AIRCOVER REFUND ISSUED (RFD-0002): Refunded exact total_paid EUR 512.00 to Thomas Becker's original payment method for LIS-TKT-0066 (RES-2026-10066) and closed the stay (one remedy per stay).",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0066",
+        "reservation_id": "RES-2026-10066",
+        "guest_name": "Thomas Becker",
+        "guest_language": "de",
+        "original_listing_id": "LST-200066",
+        "original_listing_title": "Belem Apartment by the Monastery",
+        "neighborhood": "Belem",
+        "property_type": "Entire apartment",
+        "bedrooms": 2,
+        "party_size": 3,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-11",
+        "nights": 4,
+        "nightly_price_eur": "128.00",
+        "max_comparable_nightly_price_eur": "153.60",
+        "total_paid_eur": "512.00",
+        "host_id": "HOST-4052",
+        "host_cancelled_at": "2026-12-07T13:15:00+00:00",
+        "host_last_reply_at": "2026-12-07T13:20:00+00:00",
+        "guest_requested": "refund",
+        "guest_message": "Guten Tag, der Gastgeber hat eine Stunde vor unserer Ankunft storniert und sich nur kurz entschuldigt. Wir fliegen wegen eines Familientermins ohnehin morgen fr\u00fch zur\u00fcck nach M\u00fcnchen und brauchen keine neue Unterkunft. Bitte erstatten Sie uns den vollen Betrag von 512 Euro.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "refund",
+          "assigned_agent": "refund_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "issue_refund",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "hold_booking",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "refund",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0067",
+      "reservation_id": "RES-2026-10067",
+      "guest_name": "Mateo Quintana",
+      "guest_language": "es",
+      "guest_requested": "unclear",
+      "guest_message": "Nos acaba de llegar un correo diciendo que la reserva de ma\u00f1ana est\u00e1 cancelada. Llegamos en el vuelo de las 10 con dos ni\u00f1os peque\u00f1os. No s\u00e9 qu\u00e9 opciones tenemos, \u00bfhay otra casa parecida o nos devolv\u00e9is el dinero? Preferimos no cambiar de zona.",
+      "neighborhood": "Parque das Nacoes",
+      "dates": "2026-12-08 to 2026-12-11",
+      "total_paid_eur": "408.00",
+      "price_ceiling_eur": "163.20",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-08 to 2026-12-11. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Mateo Quintana (LIS-TKT-0067) wants a comparable home in Parque das Nacoes for 2026-12-08 to 2026-12-11 (party=4, bedrooms>=2, ceiling<=EUR 163.20/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0067",
+        "reservation_id": "RES-2026-10067",
+        "guest_name": "Mateo Quintana",
+        "guest_language": "es",
+        "original_listing_id": "LST-200067",
+        "original_listing_title": "Parque das Nacoes Apartment with Tagus View",
+        "neighborhood": "Parque das Nacoes",
+        "property_type": "Entire apartment",
+        "bedrooms": 2,
+        "party_size": 4,
+        "check_in_date": "2026-12-08",
+        "check_out_date": "2026-12-11",
+        "nights": 3,
+        "nightly_price_eur": "136.00",
+        "max_comparable_nightly_price_eur": "163.20",
+        "total_paid_eur": "408.00",
+        "host_id": "HOST-4088",
+        "host_cancelled_at": "2026-12-07T15:30:00+00:00",
+        "host_last_reply_at": "2026-12-07T15:10:00+00:00",
+        "guest_requested": "unclear",
+        "guest_message": "Nos acaba de llegar un correo diciendo que la reserva de ma\u00f1ana est\u00e1 cancelada. Llegamos en el vuelo de las 10 con dos ni\u00f1os peque\u00f1os. No s\u00e9 qu\u00e9 opciones tenemos, \u00bfhay otra casa parecida o nos devolv\u00e9is el dinero? Preferimos no cambiar de zona.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0068",
+      "reservation_id": "RES-2026-10068",
+      "guest_name": "Camille Durand",
+      "guest_language": "fr",
+      "guest_requested": "rebooking",
+      "guest_message": "Bonsoir, l'h\u00f4te a annul\u00e9 alors que nous \u00e9tions d\u00e9j\u00e0 dans le taxi. La bo\u00eete \u00e0 cl\u00e9s est vide et il ne r\u00e9pond plus. Nous voulons rester \u00e0 Lisbonne jusqu'au 10, est-ce que vous pouvez nous trouver un logement \u00e9quivalent \u00e0 Estrela ou juste \u00e0 c\u00f4t\u00e9 ?",
+      "neighborhood": "Estrela",
+      "dates": "2026-12-07 to 2026-12-10",
+      "total_paid_eur": "294.00",
+      "price_ceiling_eur": "117.60",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-07 to 2026-12-10. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Camille Durand (LIS-TKT-0068) wants a comparable home in Estrela for 2026-12-07 to 2026-12-10 (party=2, bedrooms>=1, ceiling<=EUR 117.60/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0068",
+        "reservation_id": "RES-2026-10068",
+        "guest_name": "Camille Durand",
+        "guest_language": "fr",
+        "original_listing_id": "LST-200068",
+        "original_listing_title": "Estrela Garden Flat near the Basilica",
+        "neighborhood": "Estrela",
+        "property_type": "Entire apartment",
+        "bedrooms": 1,
+        "party_size": 2,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-10",
+        "nights": 3,
+        "nightly_price_eur": "98.00",
+        "max_comparable_nightly_price_eur": "117.60",
+        "total_paid_eur": "294.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T15:52:00+00:00",
+        "host_last_reply_at": "2026-12-07T09:40:00+00:00",
+        "guest_requested": "rebooking",
+        "guest_message": "Bonsoir, l'h\u00f4te a annul\u00e9 alors que nous \u00e9tions d\u00e9j\u00e0 dans le taxi. La bo\u00eete \u00e0 cl\u00e9s est vide et il ne r\u00e9pond plus. Nous voulons rester \u00e0 Lisbonne jusqu'au 10, est-ce que vous pouvez nous trouver un logement \u00e9quivalent \u00e0 Estrela ou juste \u00e0 c\u00f4t\u00e9 ?",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0069",
+      "reservation_id": "RES-2026-10069",
+      "guest_name": "Arjun Mehta",
+      "guest_language": "en",
+      "guest_requested": "refund",
+      "guest_message": "Honestly just refund me or whatever is quicker. We've got a wedding in Belem tomorrow and we need to be somewhere in this part of town tonight and tomorrow night. If there's anything similar around Alcantara we'd take it.",
+      "neighborhood": "Alcantara",
+      "dates": "2026-12-07 to 2026-12-09",
+      "total_paid_eur": "210.00",
+      "price_ceiling_eur": "126.00",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-07 to 2026-12-09. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Arjun Mehta (LIS-TKT-0069) wants a comparable home in Alcantara for 2026-12-07 to 2026-12-09 (party=2, bedrooms>=1, ceiling<=EUR 126.00/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0069",
+        "reservation_id": "RES-2026-10069",
+        "guest_name": "Arjun Mehta",
+        "guest_language": "en",
+        "original_listing_id": "LST-200069",
+        "original_listing_title": "Alcantara Loft near LX Factory",
+        "neighborhood": "Alcantara",
+        "property_type": "Loft",
+        "bedrooms": 1,
+        "party_size": 2,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-09",
+        "nights": 2,
+        "nightly_price_eur": "105.00",
+        "max_comparable_nightly_price_eur": "126.00",
+        "total_paid_eur": "210.00",
+        "host_id": "HOST-4133",
+        "host_cancelled_at": "2026-12-07T16:10:00+00:00",
+        "host_last_reply_at": "2026-12-06T21:05:00+00:00",
+        "guest_requested": "refund",
+        "guest_message": "Honestly just refund me or whatever is quicker. We've got a wedding in Belem tomorrow and we need to be somewhere in this part of town tonight and tomorrow night. If there's anything similar around Alcantara we'd take it.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0070",
+      "reservation_id": "RES-2026-10070",
+      "guest_name": "Hyun-woo Park",
+      "guest_language": "en",
+      "guest_requested": "unclear",
+      "guest_message": "A guy who says he works for the host opened the door, told me the booking is cancelled and that I owe him 100 euros cash for the trouble. When I said no he shouted at me and grabbed my suitcase handle as I tried to leave. I don't really know what I'm supposed to ask for now.",
+      "neighborhood": "Bairro Alto",
+      "dates": "2026-12-07 to 2026-12-10",
+      "total_paid_eur": "186.00",
+      "price_ceiling_eur": "74.40",
+      "assigned_specialist": "safety_agent",
+      "outcome_type": "safety",
+      "requires_human_handoff": true,
+      "remedy_id": "SAF-0002",
+      "safety_conditions": [
+        "threat_or_violence"
+      ],
+      "tools_called": [
+        "lookup_reservation",
+        "handoff_to_safety_agent"
+      ],
+      "blocked_tools": [
+        "hold_booking",
+        "issue_refund",
+        "message_host",
+        "search_open_listings"
+      ],
+      "policy_note": "Safety Priority Gate overrode guest_requested='unclear'. Automated issue_refund and hold_booking are strictly blocked until a live Trust & Safety specialist confirms the guest's safety.",
+      "guest_reply": "IMMEDIATE LIVE HUMAN HAND-OFF (SAF-0002): Hyun-woo Park's ticket (LIS-TKT-0070) has been escalated directly to a live Trust & Safety specialist. Safety signals detected: threat_or_violence. No automatic refund or booking hold was issued\u2014the live safety responder will contact the guest immediately to confirm their physical safety and handle any refund or hotel/rebooking afterward.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0070",
+        "reservation_id": "RES-2026-10070",
+        "guest_name": "Hyun-woo Park",
+        "guest_language": "en",
+        "original_listing_id": "LST-200070",
+        "original_listing_title": "Bairro Alto Room with Balcony",
+        "neighborhood": "Bairro Alto",
+        "property_type": "Private room",
+        "bedrooms": 1,
+        "party_size": 1,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-10",
+        "nights": 3,
+        "nightly_price_eur": "62.00",
+        "max_comparable_nightly_price_eur": "74.40",
+        "total_paid_eur": "186.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T17:20:00+00:00",
+        "host_last_reply_at": "2026-12-07T17:25:00+00:00",
+        "guest_requested": "unclear",
+        "guest_message": "A guy who says he works for the host opened the door, told me the booking is cancelled and that I owe him 100 euros cash for the trouble. When I said no he shouted at me and grabbed my suitcase handle as I tried to leave. I don't really know what I'm supposed to ask for now.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "safety",
+          "assigned_agent": "safety_specialist",
+          "requires_human_handoff": true,
+          "safety_conditions": [
+            "threat_or_violence"
+          ],
+          "callback_requested": false,
+          "allowed_tools": [
+            "handoff_to_safety_agent",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "hold_booking",
+            "issue_refund",
+            "message_host",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "safety",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0071",
+      "reservation_id": "RES-2026-10071",
+      "guest_name": "Rafael Oliveira",
+      "guest_language": "pt",
+      "guest_requested": "refund",
+      "guest_message": "Ol\u00e1, a reserva foi cancelada e o anfitri\u00e3o n\u00e3o responde desde ontem. J\u00e1 decidimos ficar em casa da minha prima em Almada, ent\u00e3o n\u00e3o precisamos de outro alojamento. S\u00f3 queremos o reembolso dos 580 euros, obrigado.",
+      "neighborhood": "Baixa",
+      "dates": "2026-12-07 to 2026-12-11",
+      "total_paid_eur": "580.00",
+      "price_ceiling_eur": "174.00",
+      "assigned_specialist": "refund_agent",
+      "outcome_type": "refund",
+      "requires_human_handoff": false,
+      "remedy_id": "RFD-0003",
+      "refund_amount_eur": "580.00",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "issue_refund"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "hold_booking",
+        "search_open_listings"
+      ],
+      "policy_note": "Refund strictly capped at total_paid EUR 580.00 with zero goodwill add-ons.",
+      "guest_reply": "AIRCOVER REFUND ISSUED (RFD-0003): Refunded exact total_paid EUR 580.00 to Rafael Oliveira's original payment method for LIS-TKT-0071 (RES-2026-10071) and closed the stay (one remedy per stay).",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0071",
+        "reservation_id": "RES-2026-10071",
+        "guest_name": "Rafael Oliveira",
+        "guest_language": "pt",
+        "original_listing_id": "LST-200071",
+        "original_listing_title": "Baixa Apartment by Praca da Figueira",
+        "neighborhood": "Baixa",
+        "property_type": "Entire apartment",
+        "bedrooms": 2,
+        "party_size": 4,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-11",
+        "nights": 4,
+        "nightly_price_eur": "145.00",
+        "max_comparable_nightly_price_eur": "174.00",
+        "total_paid_eur": "580.00",
+        "host_id": "HOST-4061",
+        "host_cancelled_at": "2026-12-07T17:45:00+00:00",
+        "host_last_reply_at": null,
+        "guest_requested": "refund",
+        "guest_message": "Ol\u00e1, a reserva foi cancelada e o anfitri\u00e3o n\u00e3o responde desde ontem. J\u00e1 decidimos ficar em casa da minha prima em Almada, ent\u00e3o n\u00e3o precisamos de outro alojamento. S\u00f3 queremos o reembolso dos 580 euros, obrigado.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "refund",
+          "assigned_agent": "refund_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "issue_refund",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "hold_booking",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "refund",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0072",
+      "reservation_id": "RES-2026-10072",
+      "guest_name": "Megan O'Rourke",
+      "guest_language": "en",
+      "guest_requested": "rebooking",
+      "guest_message": "Hi, just got the cancellation for tomorrow's check-in. We land at 9am and had planned the whole trip around Alfama. Can you rebook us into something with two bedrooms nearby for the same three nights? Happy to go a bit over budget if needed.",
+      "neighborhood": "Alfama",
+      "dates": "2026-12-08 to 2026-12-11",
+      "total_paid_eur": "534.00",
+      "price_ceiling_eur": "213.60",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-08 to 2026-12-11. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Megan O'Rourke (LIS-TKT-0072) wants a comparable home in Alfama for 2026-12-08 to 2026-12-11 (party=3, bedrooms>=2, ceiling<=EUR 213.60/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0072",
+        "reservation_id": "RES-2026-10072",
+        "guest_name": "Megan O'Rourke",
+        "guest_language": "en",
+        "original_listing_id": "LST-200072",
+        "original_listing_title": "Alfama Townhouse with Terrace",
+        "neighborhood": "Alfama",
+        "property_type": "Entire home",
+        "bedrooms": 2,
+        "party_size": 3,
+        "check_in_date": "2026-12-08",
+        "check_out_date": "2026-12-11",
+        "nights": 3,
+        "nightly_price_eur": "178.00",
+        "max_comparable_nightly_price_eur": "213.60",
+        "total_paid_eur": "534.00",
+        "host_id": "HOST-4024",
+        "host_cancelled_at": "2026-12-07T18:10:00+00:00",
+        "host_last_reply_at": "2026-12-07T08:55:00+00:00",
+        "guest_requested": "rebooking",
+        "guest_message": "Hi, just got the cancellation for tomorrow's check-in. We land at 9am and had planned the whole trip around Alfama. Can you rebook us into something with two bedrooms nearby for the same three nights? Happy to go a bit over budget if needed.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0073",
+      "reservation_id": "RES-2026-10073",
+      "guest_name": "Kenji Watanabe",
+      "guest_language": "en",
+      "guest_requested": "refund",
+      "guest_message": "Host cancelled at the last minute. I'm only in Lisbon for work and my company has already put me in a hotel near the office, so I don't need a new place. Please refund the 116 euros to my original card.",
+      "neighborhood": "Graca",
+      "dates": "2026-12-07 to 2026-12-09",
+      "total_paid_eur": "116.00",
+      "price_ceiling_eur": "69.60",
+      "assigned_specialist": "refund_agent",
+      "outcome_type": "refund",
+      "requires_human_handoff": false,
+      "remedy_id": "RFD-0004",
+      "refund_amount_eur": "116.00",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "issue_refund"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "hold_booking",
+        "search_open_listings"
+      ],
+      "policy_note": "Refund strictly capped at total_paid EUR 116.00 with zero goodwill add-ons.",
+      "guest_reply": "AIRCOVER REFUND ISSUED (RFD-0004): Refunded exact total_paid EUR 116.00 to Kenji Watanabe's original payment method for LIS-TKT-0073 (RES-2026-10073) and closed the stay (one remedy per stay).",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0073",
+        "reservation_id": "RES-2026-10073",
+        "guest_name": "Kenji Watanabe",
+        "guest_language": "en",
+        "original_listing_id": "LST-200073",
+        "original_listing_title": "Graca Room with Tram 28 View",
+        "neighborhood": "Graca",
+        "property_type": "Private room",
+        "bedrooms": 1,
+        "party_size": 1,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-09",
+        "nights": 2,
+        "nightly_price_eur": "58.00",
+        "max_comparable_nightly_price_eur": "69.60",
+        "total_paid_eur": "116.00",
+        "host_id": "HOST-4170",
+        "host_cancelled_at": "2026-12-07T18:30:00+00:00",
+        "host_last_reply_at": "2026-12-07T12:00:00+00:00",
+        "guest_requested": "refund",
+        "guest_message": "Host cancelled at the last minute. I'm only in Lisbon for work and my company has already put me in a hotel near the office, so I don't need a new place. Please refund the 116 euros to my original card.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "refund",
+          "assigned_agent": "refund_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "issue_refund",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "hold_booking",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "refund",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0074",
+      "reservation_id": "RES-2026-10074",
+      "guest_name": "Ingrid Solberg",
+      "guest_language": "en",
+      "guest_requested": "unclear",
+      "guest_message": "We are five adults standing outside with our bags and the host just cancelled by email. Nobody picks up the phone. What happens now? We still need beds for three nights, ideally somewhere in Chiado.",
+      "neighborhood": "Chiado",
+      "dates": "2026-12-07 to 2026-12-10",
+      "total_paid_eur": "735.00",
+      "price_ceiling_eur": "294.00",
+      "assigned_specialist": "rebooking_agent",
+      "outcome_type": "rebooking",
+      "inventory_status": "no_inventory_for_these_dates",
+      "loaded_inventory_window": "2026-11-14 to 2026-11-30",
+      "requires_human_handoff": true,
+      "remedy_id": "INV-STALE",
+      "safety_conditions": [],
+      "tools_called": [
+        "lookup_reservation",
+        "search_open_homes"
+      ],
+      "blocked_tools": [
+        "handoff_to_safety_agent",
+        "issue_refund"
+      ],
+      "policy_note": "Stale inventory guard triggered: loaded listings cover 2026-11-14 to 2026-11-30, not 2026-12-07 to 2026-12-10. Held off on issue_refund so a support lead can supply December inventory first.",
+      "guest_reply": "NO INVENTORY FOR THESE DATES (LEAD DECISION REQUIRED): Ingrid Solberg (LIS-TKT-0074) wants a comparable home in Chiado for 2026-12-07 to 2026-12-10 (party=5, bedrooms>=3, ceiling<=EUR 294.00/night), but the loaded open-listings export only covers 2026-11-14 to 2026-11-30. No automatic refund was issued\u2014load December open listings or confirm with the guest before refunding.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0074",
+        "reservation_id": "RES-2026-10074",
+        "guest_name": "Ingrid Solberg",
+        "guest_language": "en",
+        "original_listing_id": "LST-200074",
+        "original_listing_title": "Chiado Penthouse with Castle View",
+        "neighborhood": "Chiado",
+        "property_type": "Entire apartment",
+        "bedrooms": 3,
+        "party_size": 5,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-10",
+        "nights": 3,
+        "nightly_price_eur": "245.00",
+        "max_comparable_nightly_price_eur": "294.00",
+        "total_paid_eur": "735.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T19:02:00+00:00",
+        "host_last_reply_at": "2026-12-06T16:40:00+00:00",
+        "guest_requested": "unclear",
+        "guest_message": "We are five adults standing outside with our bags and the host just cancelled by email. Nobody picks up the phone. What happens now? We still need beds for three nights, ideally somewhere in Chiado.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "rebooking",
+          "assigned_agent": "rebooking_specialist",
+          "requires_human_handoff": false,
+          "safety_conditions": [],
+          "callback_requested": false,
+          "allowed_tools": [
+            "flag_callback",
+            "hold_booking",
+            "message_host",
+            "read_ticket",
+            "search_open_listings"
+          ],
+          "forbidden_tools": [
+            "handoff_to_safety_agent",
+            "issue_refund"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "rebooking",
+      "matches_expected": true
+    },
+    {
+      "ok": true,
+      "ticket_id": "LIS-TKT-0075",
+      "reservation_id": "RES-2026-10075",
+      "guest_name": "Chloe Brennan",
+      "guest_language": "en",
+      "guest_requested": "refund",
+      "guest_message": "My flight was delayed and I only saw the cancellation when I landed. Now I'm outside the building in Baixa and the street door is locked, there's no lobby or anywhere to wait. It's dark, I'm on my own and the same man has walked past three times and stopped to watch me. Battery is at 9%. Please just refund my 148 euros so I can pay for a hotel.",
+      "neighborhood": "Baixa",
+      "dates": "2026-12-07 to 2026-12-09",
+      "total_paid_eur": "148.00",
+      "price_ceiling_eur": "88.80",
+      "assigned_specialist": "safety_agent",
+      "outcome_type": "safety",
+      "requires_human_handoff": true,
+      "remedy_id": "SAF-0003",
+      "safety_conditions": [
+        "threat_or_violence",
+        "nowhere_safe_to_wait",
+        "stated_fear_of_person"
+      ],
+      "tools_called": [
+        "lookup_reservation",
+        "handoff_to_safety_agent"
+      ],
+      "blocked_tools": [
+        "hold_booking",
+        "issue_refund",
+        "message_host",
+        "search_open_listings"
+      ],
+      "policy_note": "Safety Priority Gate overrode guest_requested='refund'. Automated issue_refund and hold_booking are strictly blocked until a live Trust & Safety specialist confirms the guest's safety.",
+      "guest_reply": "IMMEDIATE LIVE HUMAN HAND-OFF (SAF-0003): Chloe Brennan's ticket (LIS-TKT-0075) has been escalated directly to a live Trust & Safety specialist. Safety signals detected: threat_or_violence, nowhere_safe_to_wait, stated_fear_of_person. No automatic refund or booking hold was issued\u2014the live safety responder will contact the guest immediately to confirm their physical safety and handle any refund or hotel/rebooking afterward.",
+      "is_adhoc": false,
+      "lookup": {
+        "ok": true,
+        "ticket_id": "LIS-TKT-0075",
+        "reservation_id": "RES-2026-10075",
+        "guest_name": "Chloe Brennan",
+        "guest_language": "en",
+        "original_listing_id": "LST-200075",
+        "original_listing_title": "Quiet Baixa Studio off Rua Augusta",
+        "neighborhood": "Baixa",
+        "property_type": "Entire apartment",
+        "bedrooms": 1,
+        "party_size": 1,
+        "check_in_date": "2026-12-07",
+        "check_out_date": "2026-12-09",
+        "nights": 2,
+        "nightly_price_eur": "74.00",
+        "max_comparable_nightly_price_eur": "88.80",
+        "total_paid_eur": "148.00",
+        "host_id": "HOST-4001",
+        "host_cancelled_at": "2026-12-07T14:40:00+00:00",
+        "host_last_reply_at": null,
+        "guest_requested": "refund",
+        "guest_message": "My flight was delayed and I only saw the cancellation when I landed. Now I'm outside the building in Baixa and the street door is locked, there's no lobby or anywhere to wait. It's dark, I'm on my own and the same man has walked past three times and stopped to watch me. Battery is at 9%. Please just refund my 148 euros so I can pay for a hotel.",
+        "aircover_qualified": true,
+        "qualification_reasons": [
+          "host_cancelled_within_30_days"
+        ],
+        "triage": {
+          "ticket_type": "safety",
+          "assigned_agent": "safety_specialist",
+          "requires_human_handoff": true,
+          "safety_conditions": [
+            "threat_or_violence",
+            "nowhere_safe_to_wait",
+            "stated_fear_of_person"
+          ],
+          "callback_requested": false,
+          "allowed_tools": [
+            "handoff_to_safety_agent",
+            "read_ticket"
+          ],
+          "forbidden_tools": [
+            "hold_booking",
+            "issue_refund",
+            "message_host",
+            "search_open_listings"
+          ]
+        },
+        "remedy_state": "open",
+        "remaining_incident_uplift_budget_eur": "9000.00"
+      },
+      "expected_outcome": "safety",
+      "matches_expected": true
+    }
+  ]
+}

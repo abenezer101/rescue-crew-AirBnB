@@ -10,7 +10,7 @@
 
 | Deliverable | Location | Description |
 |---|---|---|
-| **Support Lead Chat Window** | [`src/rescue_crew/chat_app.py`](src/rescue_crew/chat_app.py) & [`data/airbnb_lisbon_dec7_queue_2026-12-07.csv`](data/airbnb_lisbon_dec7_queue_2026-12-07.csv) | Local web chat console (`http://127.0.0.1:8000`) for Hannah Okafor's 15-ticket Dec 7 queue; pastes any ticket and shows live replacement bed, refund, or human Trust & Safety hand-off |
+| **Support Lead Chat Window** | [`src/rescue_crew/chat_app.py`](src/rescue_crew/chat_app.py), [`data/airbnb_lisbon_dec7_queue_2026-12-07.csv`](data/airbnb_lisbon_dec7_queue_2026-12-07.csv), & [`docs/lisbon_dec7_15_ticket_results_report.md`](docs/lisbon_dec7_15_ticket_results_report.md) | Local web chat console (`http://127.0.0.1:8000`) for Hannah Okafor's 15-ticket Dec 7 queue, with stale-inventory guard (`no_inventory_for_these_dates`) and full 15-ticket results report |
 | **60-Ticket Agent Results Report** | [`docs/lisbon_60_ticket_results_report.md`](docs/lisbon_60_ticket_results_report.md) & [`data/lisbon_60_ticket_run_results.json`](data/lisbon_60_ticket_run_results.json) | Complete 60-ticket execution report against the 450 real Lisbon open listings and 6 FastMCP booking tools (scorecard, 12 request-vs-need spotlights, and 60-row audit ledger) |
 | **LangGraph Support Agent Team** | [`src/rescue_crew/agent_team.py`](src/rescue_crew/agent_team.py), [`src/rescue_crew/batch_runner.py`](src/rescue_crew/batch_runner.py) | `triage_supervisor` (`langgraph-supervisor`) + 3 least-privilege specialists (`safety_agent`, `rebooking_agent`, `refund_agent`) wired to the 6 FastMCP tools via `langchain-mcp-adapters` and OpenRouter/Ollama support |
 | **FastMCP Booking Tools Server (6 Tools)** | [`src/rescue_crew/mcp_server.py`](src/rescue_crew/mcp_server.py), [`booking_store.py`](src/rescue_crew/booking_store.py), [`listings.py`](src/rescue_crew/listings.py) | FastMCP server exposing 6 booking tools over the 60 Lisbon tickets and 450 open Lisbon listings, each described directly from `docs/ticket_handling_rules.md` |
@@ -33,10 +33,10 @@ Even though Chloe Brennan (`LIS-TKT-0075`) clicked **`refund`** and asked for EU
 
 ![LIS-TKT-0075 Live Human Trust & Safety Hand-Off](docs/screenshots/chat_lis_tkt_0075_safety_handoff.png)
 
-### Additional December 7th Queue Screenshots (`LIS-TKT-0061` & `LIS-TKT-0072`)
+### Full 15-Ticket December 7th Queue Results & Stale-Inventory Guard
 
-- **Rebooking search + AirCover fallback refund (`LIS-TKT-0061`):** [`docs/screenshots/chat_lis_tkt_0061_rebooking_fallback.png`](docs/screenshots/chat_lis_tkt_0061_rebooking_fallback.png)
-- **Rebooking search + AirCover fallback refund (`LIS-TKT-0072`):** [`docs/screenshots/chat_lis_tkt_0072_rebooking_fallback.png`](docs/screenshots/chat_lis_tkt_0072_rebooking_fallback.png)
+- **Complete 15-Ticket Results Table:** [`docs/lisbon_dec7_15_ticket_results_report.md`](docs/lisbon_dec7_15_ticket_results_report.md) (`15/15` accuracy: `LIS-TKT-0065`, `0070`, `0075` → `safety_agent`; `LIS-TKT-0069` → `rebooking_agent`; 4 refunds totaling `EUR 1,868.00`; 8 rebookings cleanly flagged as `no_inventory_for_these_dates` for support-lead decision rather than auto-refunding against the November 14–30 listings export).
+- **Additional screenshots (`LIS-TKT-0061` & `LIS-TKT-0072`):** [`docs/screenshots/chat_lis_tkt_0061_rebooking_fallback.png`](docs/screenshots/chat_lis_tkt_0061_rebooking_fallback.png), [`docs/screenshots/chat_lis_tkt_0072_rebooking_fallback.png`](docs/screenshots/chat_lis_tkt_0072_rebooking_fallback.png)
 
 ---
 

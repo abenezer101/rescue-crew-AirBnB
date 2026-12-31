@@ -229,9 +229,40 @@ class BookingStore:
                 "error": "Ticket does not qualify for AirCover rebooking; escalate to human support.",
             }
 
+        listings_list = list(self._listings.values())
+        inv_min = min((item.available_from for item in listings_list), default=None)
+        inv_max = max((item.available_to for item in listings_list), default=None)
+        if (
+            inv_min is not None
+            and inv_max is not None
+            and (ticket.check_in_date > inv_max or ticket.check_out_date < inv_min)
+        ):
+            return {
+                "ok": True,
+                "ticket_id": ticket.ticket_id,
+                "reservation_id": ticket.reservation_id,
+                "original_neighborhood": ticket.neighborhood,
+                "required_dates": f"{ticket.check_in_date.isoformat()} to {ticket.check_out_date.isoformat()}",
+                "required_party_size": ticket.party_size,
+                "required_bedrooms": ticket.bedrooms,
+                "price_ceiling_eur": f"{ticket.max_comparable_nightly_price:.2f}",
+                "inventory_status": "no_inventory_for_these_dates",
+                "loaded_inventory_window": f"{inv_min.isoformat()} to {inv_max.isoformat()}",
+                "human_lead_decision_required": True,
+                "total_matching_homes": 0,
+                "fallback_to_full_refund_required": False,
+                "warning": (
+                    f"No inventory loaded for {ticket.check_in_date.isoformat()} to "
+                    f"{ticket.check_out_date.isoformat()} (loaded open-listings export covers "
+                    f"{inv_min.isoformat()} to {inv_max.isoformat()}). Support lead must load "
+                    "matching-date inventory or confirm with the guest before issuing any refund."
+                ),
+                "matches": [],
+            }
+
         all_matches = find_comparable_listings(
             ticket,
-            list(self._listings.values()),
+            listings_list,
             max_results=0,
         )
         limited = all_matches[:max_results] if max_results > 0 else all_matches
@@ -245,6 +276,9 @@ class BookingStore:
             "required_party_size": ticket.party_size,
             "required_bedrooms": ticket.bedrooms,
             "price_ceiling_eur": f"{ticket.max_comparable_nightly_price:.2f}",
+            "inventory_status": "in_window",
+            "loaded_inventory_window": f"{inv_min.isoformat()} to {inv_max.isoformat()}" if inv_min and inv_max else None,
+            "human_lead_decision_required": False,
             "total_matching_homes": len(all_matches),
             "fallback_to_full_refund_required": len(all_matches) == 0,
             "matches": [

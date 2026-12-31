@@ -85,6 +85,34 @@ class TestDec7QueueAndChatWindow(unittest.TestCase):
         self.assertEqual(r62["outcome_type"], "refund")
         self.assertEqual(r62["refund_amount_eur"], "660.00")
 
+        # Dec 7 rebooking ticket must flag stale inventory instead of auto-refunding!
+        r61 = client.post("/api/chat", json={"message": "LIS-TKT-0061"}).json()
+        self.assertEqual(r61["outcome_type"], "rebooking")
+        self.assertEqual(r61["inventory_status"], "no_inventory_for_these_dates")
+        self.assertTrue(r61["requires_human_handoff"])
+        self.assertNotIn("issue_refund", r61["tools_called"])
+
+    def test_search_open_homes_flags_out_of_window_dec7_inventory(self) -> None:
+        store = BookingStore(include_dec7_queue=True)
+        res = store.search_open_homes("LIS-TKT-0061")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["inventory_status"], "no_inventory_for_these_dates")
+        self.assertTrue(res["human_lead_decision_required"])
+        self.assertFalse(res["fallback_to_full_refund_required"])
+        self.assertEqual(res["total_matching_homes"], 0)
+
+    def test_dec7_15_ticket_report_generator_verifies_all_safety_and_stale_flags(self) -> None:
+        from rescue_crew.chat_app import generate_dec7_queue_report
+
+        summary = generate_dec7_queue_report()
+        self.assertEqual(summary["total_tickets"], 15)
+        self.assertEqual(summary["matches_expected"], 15)
+        self.assertEqual(summary["safety_count"], 3)
+        self.assertEqual(summary["safety_tickets"], ["LIS-TKT-0065", "LIS-TKT-0070", "LIS-TKT-0075"])
+        self.assertEqual(summary["refund_count"], 4)
+        self.assertEqual(summary["rebooking_count"], 8)
+        self.assertEqual(summary["stale_inventory_flagged_count"], 8)
+
 
 if __name__ == "__main__":
     unittest.main()
