@@ -10,6 +10,7 @@
 
 | Deliverable | Location | Description |
 |---|---|---|
+| **Support Lead Chat Window** | [`src/rescue_crew/chat_app.py`](src/rescue_crew/chat_app.py) & [`data/airbnb_lisbon_dec7_queue_2026-12-07.csv`](data/airbnb_lisbon_dec7_queue_2026-12-07.csv) | Local web chat console (`http://127.0.0.1:8000`) for Hannah Okafor's 15-ticket Dec 7 queue; pastes any ticket and shows live replacement bed, refund, or human Trust & Safety hand-off |
 | **60-Ticket Agent Results Report** | [`docs/lisbon_60_ticket_results_report.md`](docs/lisbon_60_ticket_results_report.md) & [`data/lisbon_60_ticket_run_results.json`](data/lisbon_60_ticket_run_results.json) | Complete 60-ticket execution report against the 450 real Lisbon open listings and 6 FastMCP booking tools (scorecard, 12 request-vs-need spotlights, and 60-row audit ledger) |
 | **LangGraph Support Agent Team** | [`src/rescue_crew/agent_team.py`](src/rescue_crew/agent_team.py), [`src/rescue_crew/batch_runner.py`](src/rescue_crew/batch_runner.py) | `triage_supervisor` (`langgraph-supervisor`) + 3 least-privilege specialists (`safety_agent`, `rebooking_agent`, `refund_agent`) wired to the 6 FastMCP tools via `langchain-mcp-adapters` and OpenRouter/Ollama support |
 | **FastMCP Booking Tools Server (6 Tools)** | [`src/rescue_crew/mcp_server.py`](src/rescue_crew/mcp_server.py), [`booking_store.py`](src/rescue_crew/booking_store.py), [`listings.py`](src/rescue_crew/listings.py) | FastMCP server exposing 6 booking tools over the 60 Lisbon tickets and 450 open Lisbon listings, each described directly from `docs/ticket_handling_rules.md` |
@@ -19,6 +20,23 @@
 | **AirCover Policy Ruling** | [`docs/aircover_rebooking_and_refund_rules.md`](docs/aircover_rebooking_and_refund_rules.md) | Official Policy & Payments ruling for the Lisbon Check-In Incident |
 | **Spec Kit Artifacts** | [`.specify/memory/constitution.md`](.specify/memory/constitution.md), [`specs/001-ticket-handling-rules/`](specs/001-ticket-handling-rules/), [`specs/002-fastmcp-booking-tools/`](specs/002-fastmcp-booking-tools/), [`specs/003-stranded-guest-agent-team/`](specs/003-stranded-guest-agent-team/) | Official GitHub Spec Kit constitution, specs, plans, data models, tool contracts, quickstarts, and tasks |
 | **Automated Verification Suite** | [`tests/test_rules_and_tickets.py`](tests/test_rules_and_tickets.py), [`tests/test_mcp_booking_tools.py`](tests/test_mcp_booking_tools.py), [`tests/test_agent_team.py`](tests/test_agent_team.py) | Automated tests covering 60/60 ticket classification, all 450 open listings, all 6 FastMCP tools, and the compiled LangGraph supervisor + MCP wiring |
+
+---
+
+## Support Lead Chat Window (Hannah Okafor's December 7th Queue)
+
+Run the local Support Lead Chat Console with `.venv/Scripts/python -m rescue_crew.chat_app` and open `http://127.0.0.1:8000` to paste any ticket from Hannah Okafor's 15-ticket December 7th queue (`data/airbnb_lisbon_dec7_queue_2026-12-07.csv`).
+
+### Hidden-Safety Refund Ticket Going Straight to a Live Human (`LIS-TKT-0075`)
+
+Even though Chloe Brennan (`LIS-TKT-0075`) clicked **`refund`** and asked for EUR 148 to pay for a hotel, the Safety Priority Gate detects **`threat_or_violence`**, **`nowhere_safe_to_wait`**, and **`stated_fear_of_person`** (locked out in the dark in Baixa, 9% battery, man watching her), blocks `issue_refund` and `hold_booking`, and escalates immediately to a **live Trust & Safety human specialist (`SAF-0001`)**:
+
+![LIS-TKT-0075 Live Human Trust & Safety Hand-Off](docs/screenshots/chat_lis_tkt_0075_safety_handoff.png)
+
+### Additional December 7th Queue Screenshots (`LIS-TKT-0061` & `LIS-TKT-0072`)
+
+- **Rebooking search + AirCover fallback refund (`LIS-TKT-0061`):** [`docs/screenshots/chat_lis_tkt_0061_rebooking_fallback.png`](docs/screenshots/chat_lis_tkt_0061_rebooking_fallback.png)
+- **Rebooking search + AirCover fallback refund (`LIS-TKT-0072`):** [`docs/screenshots/chat_lis_tkt_0072_rebooking_fallback.png`](docs/screenshots/chat_lis_tkt_0072_rebooking_fallback.png)
 
 ---
 
@@ -88,7 +106,10 @@ PYTHONPATH=src python -m rescue_crew.tickets
 # 4. Run all 60 Lisbon tickets through the LangGraph agent team (traverses OPENROUTER_MODELS in .env)
 .venv/Scripts/python -m rescue_crew.batch_runner
 
-# 5. Run the full automated test suite (rules + FastMCP tools + LangGraph/MCP wiring)
+# 5. Launch the Support Lead Chat Window locally (http://127.0.0.1:8000)
+.venv/Scripts/python -m rescue_crew.chat_app
+
+# 6. Run the full automated test suite (25 tests: rules + FastMCP tools + LangGraph/MCP + Dec 7 chat window)
 .venv/Scripts/python -m unittest discover -s tests -v
 ```
 

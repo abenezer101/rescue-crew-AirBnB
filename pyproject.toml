@@ -26,6 +26,7 @@ dev = [
 rescue-crew-sort = "rescue_crew.tickets:main"
 rescue-crew-mcp = "rescue_crew.mcp_server:main"
 rescue-crew-run = "rescue_crew.batch_runner:main"
+rescue-crew-chat = "rescue_crew.chat_app:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rescue_crew"]

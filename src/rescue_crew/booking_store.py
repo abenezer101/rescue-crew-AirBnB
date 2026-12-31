@@ -27,7 +27,12 @@ from rescue_crew.rules import (
     evaluate_comparable_listing,
     validate_refund_request,
 )
-from rescue_crew.tickets import DEFAULT_TICKETS_CSV, load_tickets, triage_ticket
+from rescue_crew.tickets import (
+    DEFAULT_DEC7_TICKETS_CSV,
+    DEFAULT_TICKETS_CSV,
+    load_tickets,
+    triage_ticket,
+)
 
 _NEIGHBORHOOD_TIER_LABELS = {
     0: "same_neighborhood",
@@ -95,10 +100,14 @@ class BookingStore:
         self,
         tickets_csv: Path = DEFAULT_TICKETS_CSV,
         listings_csv: Path = DEFAULT_LISTINGS_CSV,
+        include_dec7_queue: bool = True,
     ) -> None:
         self._tickets: dict[str, GuestTicket] = {}
         self._tickets_by_reservation: dict[str, GuestTicket] = {}
-        for ticket in load_tickets(tickets_csv):
+        loaded = list(load_tickets(tickets_csv))
+        if include_dec7_queue and DEFAULT_DEC7_TICKETS_CSV.exists():
+            loaded.extend(load_tickets(DEFAULT_DEC7_TICKETS_CSV))
+        for ticket in loaded:
             self._tickets[ticket.ticket_id] = ticket
             self._tickets_by_reservation[ticket.reservation_id] = ticket
 

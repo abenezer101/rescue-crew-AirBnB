@@ -28,27 +28,36 @@ DEFAULT_TICKETS_CSV = (
     / "data"
     / "airbnb_lisbon_stranded_guest_tickets_2026-11-16.csv"
 )
+DEFAULT_DEC7_TICKETS_CSV = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "airbnb_lisbon_dec7_queue_2026-12-07.csv"
+)
 DEFAULT_SORTED_CSV = (
     Path(__file__).resolve().parents[2] / "data" / "sorted_tickets_summary.csv"
 )
 
 # Safety detection patterns carefully distinguishing literal emergencies from figurative frustration
 # (e.g. "I am dying out here" from luggage is NOT injury_or_medical_need).
+# Supports multilingual Lisbon incident messages (en, pt, es, fr, de, it).
 _SAFETY_PATTERNS: dict[SafetyCondition, tuple[str, ...]] = {
     SafetyCondition.INJURY_OR_MEDICAL_NEED: (
         r"\b(bleeding|injured|hurt|fracture|broken|ambulance|hospital|doctor|pregnant)\b",
-        r"\b(diabetic|insulin|medication|medicine)\b.*\b(pale|shaky|faint|dizzy|not eaten|need)\b",
+        r"\b(diabetic|diabético|diabetico|insulin|insulina|medication|medicine)\b.*\b(pale|shaky|faint|dizzy|not eaten|need|frigorífico|frigorifico|mala|fridge)\b",
         r"\b(slipped|fell)\b.*\b(bleeding|hardly stand|cannot walk|hurt)\b",
     ),
     SafetyCondition.THREAT_OR_VIOLENCE: (
         r"\bthreatened\b",
         r"\bfollowed me\b",
         r"\bsmash\b.*\b(phone|door|face|window)\b",
-        r"\b(assault|attacked|hit me|pushed me|weapon|violent)\b",
+        r"\b(shouted at me|grabbed my|assault|attacked|hit me|pushed me|weapon|violent)\b",
+        r"\bwalked past\b.*\bwatch me\b",
     ),
     SafetyCondition.NOWHERE_SAFE_TO_WAIT: (
         r"\bnowhere safe\b",
-        r"\bphone is on \d+%.*\bdo not know where to go\b",
+        r"\bno lobby or anywhere to wait\b",
+        r"\b(phone is on|battery is at) \d+%.*\b(do not know where to go|dark|on my own|locked)\b",
+        r"\b(dark|on my own)\b.*\b(battery is at|phone is on) \d+%",
         r"\basked me to leave\b.*\bgetting cold\b",
         r"\bon the street at night\b.*\bnowhere\b",
     ),
@@ -60,6 +69,7 @@ _SAFETY_PATTERNS: dict[SafetyCondition, tuple[str, ...]] = {
         r"\bscared to\b",
         r"\bafraid of\b",
         r"\bwatching the door\b",
+        r"\bstopped to watch me\b",
         r"\bterrified\b",
     ),
 }
@@ -70,6 +80,13 @@ _REFUND_INTENT_PATTERNS = (
     r"\bgive me back the money\b",
     r"\bdo not want another flat\b",
     r"\bno need to rebook\b",
+    r"\berstatten\b",
+    r"\breembolso\b",
+)
+
+_REBOOKING_PREFERENCE_OVERRIDES = (
+    r"\bif there'?s anything similar\b.*\bwe'?d take it\b",
+    r"\bneed to be somewhere in this part of town\b",
 )
 
 
@@ -158,9 +175,13 @@ def triage_ticket(ticket: GuestTicket) -> TriageDecision:
         )
 
     msg_lower = ticket.guest_message.lower()
-    wants_refund = ticket.guest_requested.lower() == "refund" or any(
-        re.search(pattern, msg_lower) for pattern in _REFUND_INTENT_PATTERNS
+    open_to_rebooking = any(
+        re.search(pattern, msg_lower) for pattern in _REBOOKING_PREFERENCE_OVERRIDES
     )
+    wants_refund = (
+        ticket.guest_requested.lower() == "refund"
+        or any(re.search(pattern, msg_lower) for pattern in _REFUND_INTENT_PATTERNS)
+    ) and not open_to_rebooking
 
     if wants_refund:
         agent = TICKET_TYPE_TO_AGENT[TicketType.REFUND]
