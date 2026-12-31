@@ -4,12 +4,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rescue-crew"
-version = "0.2.0"
-description = "Airbnb Rescue Crew — Stranded Guest Support ticket handling rules, policy engine, and FastMCP booking tools server for the Lisbon Check-In Incident."
+version = "0.3.0"
+description = "Airbnb Rescue Crew — Stranded Guest Support ticket handling rules, FastMCP booking tools, and LangGraph multi-agent team for the Lisbon Check-In Incident."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.0.0",
+    "langgraph>=0.3.0",
+    "langgraph-supervisor>=0.0.20",
+    "langchain-mcp-adapters>=0.1.0",
+    "langchain-openai>=0.3.0",
+    "python-dotenv>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -20,6 +25,7 @@ dev = [
 [project.scripts]
 rescue-crew-sort = "rescue_crew.tickets:main"
 rescue-crew-mcp = "rescue_crew.mcp_server:main"
+rescue-crew-run = "rescue_crew.batch_runner:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rescue_crew"]

@@ -1,4 +1,4 @@
-"""Airbnb Rescue Crew — Stranded Guest Support Rules, Policy Engine, and FastMCP Server."""
+"""Airbnb Rescue Crew — Stranded Guest Support Rules, FastMCP Tools, and LangGraph Agent Team."""
 
 from rescue_crew.booking_store import BookingStore
 from rescue_crew.listings import (

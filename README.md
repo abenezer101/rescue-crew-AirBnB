@@ -10,13 +10,14 @@
 
 | Deliverable | Location | Description |
 |---|---|---|
+| **LangGraph Support Agent Team** | [`src/rescue_crew/agent_team.py`](src/rescue_crew/agent_team.py), [`src/rescue_crew/batch_runner.py`](src/rescue_crew/batch_runner.py) | `triage_supervisor` (`langgraph-supervisor`) + 3 least-privilege specialists (`safety_agent`, `rebooking_agent`, `refund_agent`) wired to the 6 FastMCP tools via `langchain-mcp-adapters` and OpenRouter multi-model traversal (`OPENROUTER_MODELS`) |
 | **FastMCP Booking Tools Server (6 Tools)** | [`src/rescue_crew/mcp_server.py`](src/rescue_crew/mcp_server.py), [`booking_store.py`](src/rescue_crew/booking_store.py), [`listings.py`](src/rescue_crew/listings.py) | FastMCP server exposing 6 booking tools over the 60 Lisbon tickets and 450 open Lisbon listings, each described directly from `docs/ticket_handling_rules.md` |
 | **Lisbon Open Listings Export (450 Rows)** | [`data/airbnb_lisbon_open_listings_2026-11-16.csv`](data/airbnb_lisbon_open_listings_2026-11-16.csv) | Real 12-column Lisbon inventory (`LST-100001`–`LST-100450`: 314 `available`, 104 `on_hold`, 32 `booked`) |
 | **Ticket Handling Rules** | [`docs/ticket_handling_rules.md`](docs/ticket_handling_rules.md) | Routing hierarchy, agent ownership, tool permissions, mandatory human escalation triggers, false-positive traps, comparable-home tests, and refund caps |
 | **Sorted 60 Lisbon Tickets** | [`docs/sorted_lisbon_tickets.md`](docs/sorted_lisbon_tickets.md) & [`data/sorted_tickets_summary.csv`](data/sorted_tickets_summary.csv) | Complete breakdown of all 60 tickets into **Safety (6)**, **Refund (20)**, and **Rebooking (34)** |
 | **AirCover Policy Ruling** | [`docs/aircover_rebooking_and_refund_rules.md`](docs/aircover_rebooking_and_refund_rules.md) | Official Policy & Payments ruling for the Lisbon Check-In Incident |
-| **Spec Kit Artifacts** | [`.specify/memory/constitution.md`](.specify/memory/constitution.md), [`specs/001-ticket-handling-rules/`](specs/001-ticket-handling-rules/), [`specs/002-fastmcp-booking-tools/`](specs/002-fastmcp-booking-tools/) | Official GitHub Spec Kit constitution, specs, plans, data models, tool contracts, quickstarts, and tasks |
-| **Automated Verification Suite** | [`tests/test_rules_and_tickets.py`](tests/test_rules_and_tickets.py) & [`tests/test_mcp_booking_tools.py`](tests/test_mcp_booking_tools.py) | 18 automated tests covering 60/60 ticket classification, all 450 open listings, and all 6 FastMCP tools |
+| **Spec Kit Artifacts** | [`.specify/memory/constitution.md`](.specify/memory/constitution.md), [`specs/001-ticket-handling-rules/`](specs/001-ticket-handling-rules/), [`specs/002-fastmcp-booking-tools/`](specs/002-fastmcp-booking-tools/), [`specs/003-stranded-guest-agent-team/`](specs/003-stranded-guest-agent-team/) | Official GitHub Spec Kit constitution, specs, plans, data models, tool contracts, quickstarts, and tasks |
+| **Automated Verification Suite** | [`tests/test_rules_and_tickets.py`](tests/test_rules_and_tickets.py), [`tests/test_mcp_booking_tools.py`](tests/test_mcp_booking_tools.py), [`tests/test_agent_team.py`](tests/test_agent_team.py) | Automated tests covering 60/60 ticket classification, all 450 open listings, all 6 FastMCP tools, and the compiled LangGraph supervisor + MCP wiring |
 
 ---
 
@@ -83,8 +84,11 @@ PYTHONPATH=src python -m rescue_crew.mcp_server
 # 3. Sort all 60 Lisbon tickets and regenerate data/sorted_tickets_summary.csv
 PYTHONPATH=src python -m rescue_crew.tickets
 
-# 4. Run the full automated test suite (18 tests: Stage 1 rules + Stage 2 FastMCP tools)
-PYTHONPATH=src python -m unittest discover -s tests -v
+# 4. Run all 60 Lisbon tickets through the LangGraph agent team (traverses OPENROUTER_MODELS in .env)
+.venv/Scripts/python -m rescue_crew.batch_runner
+
+# 5. Run the full automated test suite (rules + FastMCP tools + LangGraph/MCP wiring)
+.venv/Scripts/python -m unittest discover -s tests -v
 ```
 
 ## Project Layout
