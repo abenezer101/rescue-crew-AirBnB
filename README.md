@@ -1,4 +1,4 @@
-# Airbnb Rescue Crew — Stranded Guest Support Rules & FastMCP Booking Tools
+# Airbnb Rescue Crew 
 
 **Rescue Crew** is a multi-agent stranded guest support system built around the **16 November 2026 Lisbon Check-In Incident** (60 real stranded guest tickets + 450 open Lisbon listings). This repository holds the authoritative **ticket handling rules**, the **60-ticket classification**, official **GitHub Spec Kit** specifications, and the **FastMCP server exposing six policy-enforcing booking tools** that power the Stranded Guest Support agent team.
 
