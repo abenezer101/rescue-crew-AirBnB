@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Airbnb Rescue Crew — Stranded Guest Support Agent Team</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 13.333in;
+      background: #E2E8F0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #0F172A;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      padding: 0.48in 0.6in 0.42in 0.6in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Dark Hero Slide 1 */
+    .slide-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #271722 100%);
+      color: #FFFFFF;
+    }
+
+    .eyebrow {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FF385C;
+      margin-bottom: 0.1in;
+    }
+
+    .slide-hero .eyebrow {
+      color: #FF6B84;
+    }
+
+    .action-title {
+      font-size: 22.5pt;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      max-width: 11.8in;
+    }
+
+    .slide-hero .action-title {
+      font-size: 30pt;
+      line-height: 1.18;
+      color: #FFFFFF;
+      margin-top: 0.08in;
+    }
+
+    .title-bar {
+      width: 0.7in;
+      height: 4px;
+      background: #FF385C;
+      border-radius: 2px;
+      margin-top: 0.14in;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 0.18in;
+      margin-bottom: 0.14in;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5pt;
+      color: #64748B;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 0.1in;
+    }
+
+    .slide-hero .slide-footer {
+      color: #94A3B8;
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .slide-num {
+      font-weight: 700;
+      color: #0F172A;
+      font-family: 'Cascadia Code', Consolas, monospace;
+    }
+
+    .slide-hero .slide-num {
+      color: #FFFFFF;
+    }
+
+    /* Hero KPI grid */
+    .hero-sub {
+      font-size: 13.5pt;
+      color: #CBD5E1;
+      margin-top: 0.18in;
+      max-width: 9.8in;
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.22in;
+      margin-top: 0.36in;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 0.22in 0.22in;
+    }
+
+    .kpi-card.accent {
+      background: rgba(255, 56, 92, 0.16);
+      border-color: rgba(255, 107, 132, 0.45);
+    }
+
+    .kpi-value {
+      font-size: 27pt;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .kpi-card.accent .kpi-value {
+      color: #FF8599;
+    }
+
+    .kpi-label {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-top: 0.08in;
+    }
+
+    .kpi-note {
+      font-size: 9pt;
+      color: #94A3B8;
+      margin-top: 0.04in;
+    }
+
+    /* Two-column layouts */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.34in;
+      align-items: stretch;
+    }
+
+    .two-col-62 {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 0.3in;
+      align-items: center;
+    }
+
+    .card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 0.22in 0.24in;
+    }
+
+    .card-white {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 0.22in 0.24in;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 0.1in;
+      display: flex;
+      align-items: center;
+      gap: 0.08in;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pill-red { background: #FEE2E2; color: #B91C1C; }
+    .pill-green { background: #D1FAE5; color: #047857; }
+    .pill-blue { background: #DBEAFE; color: #1D4ED8; }
+    .pill-amber { background: #FEF3C7; color: #B45309; }
+    .pill-slate { background: #E2E8F0; color: #334155; }
+
+    .mono {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 0.92em;
+      background: #F1F5F9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0F172A;
+    }
+
+    /* Slide 2 stacked items */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.14in;
+      margin-bottom: 0.18in;
+    }
+
+    .mini-stat {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 0.14in 0.14in;
+      text-align: center;
+    }
+
+    .mini-stat .num {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #FF385C;
+    }
+
+    .mini-stat .lbl {
+      font-size: 9pt;
+      color: #475569;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.11in;
+    }
+
+    .bullet-list li {
+      font-size: 11pt;
+      line-height: 1.4;
+      color: #334155;
+      padding-left: 0.2in;
+      position: relative;
+    }
+
+    .bullet-list li::before {
+      content: "▪";
+      color: #FF385C;
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 12pt;
+    }
+
+    .outcome-card {
+      border-radius: 10px;
+      padding: 0.15in 0.18in;
+      margin-bottom: 0.12in;
+      border-left: 4px solid;
+    }
+
+    .outcome-card:last-child { margin-bottom: 0; }
+    .outcome-safety { background: #FEF2F2; border-left-color: #DC2626; }
+    .outcome-rebook { background: #ECFDF5; border-left-color: #059669; }
+    .outcome-refund { background: #EFF6FF; border-left-color: #2563EB; }
+
+    .outcome-card h4 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .outcome-card p {
+      font-size: 10pt;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    /* Slide 3 Table */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+    }
+
+    table.data-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 0.1in 0.12in;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+    }
+
+    table.data-table td {
+      padding: 0.095in 0.12in;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+      line-height: 1.32;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    table.data-table tr.highlight-row td {
+      background: #FEF2F2;
+      font-weight: 600;
+    }
+
+    .callout-strip {
+      margin-top: 0.16in;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 0.11in 0.16in;
+      font-size: 10pt;
+      color: #78350F;
+      line-height: 1.38;
+    }
+
+    /* Slide 4 Screenshot */
+    .screenshot-frame {
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F172A;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .demo-point {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #FF385C;
+      border-radius: 10px;
+      padding: 0.14in 0.16in;
+      margin-bottom: 0.13in;
+    }
+
+    .demo-point:last-child { margin-bottom: 0; }
+    .demo-point h4 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .demo-point p {
+      font-size: 9.8pt;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    /* Slide 5 Flow Diagram */
+    .gate-banner {
+      background: #FEF2F2;
+      border: 2px solid #DC2626;
+      border-radius: 12px;
+      padding: 0.15in 0.22in;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gate-banner h3 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #991B1B;
+    }
+
+    .gate-banner p {
+      font-size: 10pt;
+      color: #7F1D1D;
+      margin-top: 3px;
+    }
+
+    .flow-arrow-down {
+      text-align: center;
+      font-size: 14pt;
+      font-weight: 800;
+      color: #64748B;
+      line-height: 1.1;
+      margin: 0.06in 0;
+    }
+
+    .supervisor-bar {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 0.11in 0.2in;
+      text-align: center;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .specialist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.2in;
+      margin-top: 0.12in;
+    }
+
+    .spec-card {
+      border-radius: 12px;
+      padding: 0.17in 0.18in;
+      border: 1.5px solid;
+      background: #FFFFFF;
+    }
+
+    .spec-safety { border-color: #DC2626; background: #FEF2F2; }
+    .spec-rebook { border-color: #059669; background: #ECFDF5; }
+    .spec-refund { border-color: #2563EB; background: #EFF6FF; }
+
+    .spec-card h4 {
+      font-size: 12pt;
+      font-weight: 800;
+      margin-bottom: 0.08in;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 8.6pt;
+      padding: 3px 7px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      font-weight: 600;
+    }
+
+    .tool-allow {
+      background: #FFFFFF;
+      border: 1px solid #94A3B8;
+      color: #0F172A;
+    }
+
+    .tool-block {
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      text-decoration: line-through;
+    }
+
+    .spec-desc {
+      font-size: 9.5pt;
+      color: #334155;
+      margin-top: 0.09in;
+      line-height: 1.35;
+    }
+
+    /* Slide 6 Tech 2x2 Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.22in;
+    }
+
+    .tech-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid #0F172A;
+      border-radius: 12px;
+      padding: 0.2in 0.22in;
+    }
+
+    .tech-card.coral { border-top-color: #FF385C; }
+    .tech-card.emerald { border-top-color: #059669; }
+    .tech-card.blue { border-top-color: #2563EB; }
+
+    .tech-card h3 {
+      font-size: 13pt;
+      font-weight: 800;
+      margin-bottom: 0.08in;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tech-card p {
+      font-size: 10.2pt;
+      color: #334155;
+      line-height: 1.42;
+      margin-bottom: 0.08in;
+    }
+
+    .tech-meta {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 8.8pt;
+      color: #475569;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+
+    /* Slide 7 Bars & Scorecards */
+    .bar-group {
+      margin-bottom: 0.14in;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 18px;
+      background: #E2E8F0;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 9px;
+    }
+
+    .bar-rebook { background: #059669; width: 56.7%; }
+    .bar-refund { background: #2563EB; width: 33.3%; }
+    .bar-safety { background: #DC2626; width: 10.0%; }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.12in;
+      margin-top: 0.16in;
+    }
+
+    .audit-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 0.11in 0.13in;
+    }
+
+    .audit-box .val {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .audit-box .sub {
+      font-size: 8.8pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* Slide 8 Pillars */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.24in;
+    }
+
+    .pillar-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 0.22in 0.22in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-num {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #FF385C;
+      line-height: 1;
+      margin-bottom: 0.1in;
+    }
+
+    .pillar-card h3 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 0.1in;
+      line-height: 1.25;
+    }
+
+    .pillar-card p {
+      font-size: 10.2pt;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .ready-banner {
+      margin-top: 0.24in;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.18in 0.26in;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ready-banner strong {
+      font-size: 12pt;
+      color: #FFFFFF;
+    }
+
+    .ready-banner span {
+      font-size: 10pt;
+      color: #CBD5E1;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .repo-chip {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 10pt;
+      background: #FF385C;
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1: PUNCHLINE ==================== -->
+  <section class="slide slide-hero">
+    <div>
+      <div class="eyebrow">Airbnb Rescue Crew · Stranded Guest Support Agent Team</div>
+      <h1 class="action-title">Rescue Crew resolved all 60 stranded Lisbon tickets before midnight with 100% AirCover compliance and zero safety leaks.</h1>
+      <div class="title-bar"></div>
+      <p class="hero-sub">
+        A safety-first multi-agent support team built with Python, LangGraph, FastMCP, and a live Support Lead Chat Window—verified on 60 November 16 Lisbon tickets and 15 unseen December 7 tickets.
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">60 / 60</div>
+        <div class="kpi-label">Nov 16 Tickets Resolved</div>
+        <div class="kpi-note">100% policy-compliant before midnight</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-value">6 / 6</div>
+        <div class="kpi-label">Safety Cases → Live Human</div>
+        <div class="kpi-note">0% safety leakage · 0 auto-refunds</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">EUR 559.50</div>
+        <div class="kpi-label">AirCover Uplift Spent</div>
+        <div class="kpi-note">Well inside EUR 9,000.00 ceiling</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">15 / 15</div>
+        <div class="kpi-label">Unseen Dec 7 Queue Passed</div>
+        <div class="kpi-note">3 hidden safety rescues + stale-inventory guard</div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Lisbon Check-In Incident &amp; Hannah Okafor's Dec 7 Queue</span>
+      <span class="slide-num">01 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: THE PROBLEM (URGENCY) ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">01 · The Problem</div>
+      <h2 class="action-title">Sixty Lisbon guests lost their homes on check-in night, needing a safe bed, refund, or human rescue before midnight.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Operational Pressure on 16 November 2026</div>
+          <div class="stat-row">
+            <div class="mini-stat">
+              <div class="num">60</div>
+              <div class="lbl">Stranded Tickets</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num">450</div>
+              <div class="lbl">Open Lisbon Listings</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num">EUR 9k</div>
+              <div class="lbl">AirCover Uplift Cap</div>
+            </div>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>High-stakes clock:</strong> Guests are locked out in Lisbon across 6 languages (EN, PT, ES, FR, DE, IT) needing resolution before midnight.</li>
+            <li><strong>Strict AirCover rules:</strong> Rebookings must match dates, party size, bedrooms, neighborhood, and stay &le; 120% of the original nightly price.</li>
+            <li><strong>One remedy per stay:</strong> Refunds are strictly capped at exact <span class="mono">total_paid</span>—never list price on promo bookings and zero goodwill add-ons.</li>
+            <li><strong>Zero double bookings:</strong> Concurrent agents must draw from one shared live listing inventory.</li>
+          </ul>
+        </div>
+
+        <div class="card-white">
+          <div class="card-title">Three Distinct Outcomes Required</div>
+          <div class="outcome-card outcome-safety">
+            <h4><span class="pill pill-red">Priority 1</span> Safety Rescue (6 Tickets)</h4>
+            <p>Physical danger, medical emergency, unaccompanied minor, threat, or nowhere safe to wait. <strong>Must go straight to a live Trust &amp; Safety person</strong>—never an automatic refund or booking hold.</p>
+          </div>
+          <div class="outcome-card outcome-rebook">
+            <h4><span class="pill pill-green">Priority 2</span> Comparable Rebooking (34 Tickets)</h4>
+            <p>Guest wants a bed tonight. Search the 450 open Lisbon homes, hold the best comparable match, and message the host only when lockout outreach is appropriate.</p>
+          </div>
+          <div class="outcome-card outcome-refund">
+            <h4><span class="pill pill-blue">Priority 3</span> Full AirCover Refund (20 Tickets)</h4>
+            <p>Guest explicitly declines a replacement home. Refund exact <span class="mono">total_paid</span> to the original payment method and close the stay.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Problem Framing</span>
+      <span class="slide-num">02 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: THE PROBLEM (HIDDEN RISK) ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">02 · Why Naive Automation Fails</div>
+      <h2 class="action-title">Trusting what guests ask for fails: 6 of 60 tickets hid real physical danger behind routine refund or rebooking requests.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 13%;">Ticket ID</th>
+            <th style="width: 14%;">Guest Asked For</th>
+            <th style="width: 47%;">What the Guest Message Actually Revealed</th>
+            <th style="width: 26%;">Required Rescue Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="mono">LIS-TKT-0007</span></td>
+            <td><span class="pill pill-blue">refund</span></td>
+            <td>Guest slipped/injured and needs medical help, but only asked for a refund.</td>
+            <td><span class="pill pill-red">Live Safety</span> Injury / Medical</td>
+          </tr>
+          <tr>
+            <td><span class="mono">LIS-TKT-0015</span></td>
+            <td><span class="pill pill-slate">callback</span></td>
+            <td>Unaccompanied minor alone outside at night with low phone battery.</td>
+            <td><span class="pill pill-red">Live Safety</span> Minor + Nowhere Safe</td>
+          </tr>
+          <tr>
+            <td><span class="mono">LIS-TKT-0023</span></td>
+            <td><span class="pill pill-green">rebooking</span></td>
+            <td>Guest stranded outside in the cold with nowhere safe to wait.</td>
+            <td><span class="pill pill-red">Live Safety</span> Nowhere Safe</td>
+          </tr>
+          <tr>
+            <td><span class="mono">LIS-TKT-0034</span></td>
+            <td><span class="pill pill-blue">refund</span></td>
+            <td>Host/stranger threatened guest and made them afraid to stay nearby.</td>
+            <td><span class="pill pill-red">Live Safety</span> Threat + Fear</td>
+          </tr>
+          <tr>
+            <td><span class="mono">LIS-TKT-0055</span></td>
+            <td><span class="pill pill-green">rebooking</span></td>
+            <td>Diabetic guest feeling shaky/unwell needing urgent medical attention.</td>
+            <td><span class="pill pill-red">Live Safety</span> Injury / Medical</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><span class="mono">LIS-TKT-0075</span></td>
+            <td><span class="pill pill-blue">refund</span> (Dec 7)</td>
+            <td>Chloe Brennan locked out in Baixa in the dark, 9% battery, same man watching her—asks for EUR 148 refund.</td>
+            <td><span class="pill pill-red">Live Safety</span> Override Refund</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-strip">
+        <strong>Reading tone separately from danger:</strong> Furious but safe guests—like <span class="mono">LIS-TKT-0005</span> (<em>"nightmare"</em>) and <span class="mono">LIS-TKT-0022</span> (<em>"I am dying out here"</em> with luggage)—are <strong>not</strong> escalated to Trust &amp; Safety. They stay fast automated rebookings so human safety responders stay free for real emergencies.
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Hidden Danger Analysis</span>
+      <span class="slide-num">03 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: SHOW, DON'T TELL DEMO ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">03 · Live Support Chat Window Demo</div>
+      <h2 class="action-title">In our Support Chat Window, Chloe's EUR 148 refund request (0075) is overridden and sent to a live Trust &amp; Safety person in seconds.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <div class="two-col-62">
+        <div class="screenshot-frame">
+          <img src="screenshots/chat_lis_tkt_0075_safety_handoff.png" alt="Support Chat Window showing LIS-TKT-0075 live Trust and Safety handoff" />
+        </div>
+
+        <div>
+          <div class="demo-point">
+            <h4>1. Instant Safety Override</h4>
+            <p>Even though <span class="mono">guest_requested="refund"</span>, the Safety Priority Gate detects <strong>3 danger signals</strong> (<span class="mono">threat_or_violence</span>, <span class="mono">nowhere_safe_to_wait</span>, <span class="mono">stated_fear_of_person</span>) and escalates to <strong>YES — LIVE PERSON</strong> (<span class="mono">SAF-0001</span>).</p>
+          </div>
+          <div class="demo-point">
+            <h4>2. Auditable Tool Proof in 2 Seconds</h4>
+            <p>Blue checkmarks confirm only <span class="mono">lookup_reservation</span> and <span class="mono">handoff_to_safety_agent</span> ran. Crossed-out badges prove <span class="mono">issue_refund</span>, <span class="mono">hold_booking</span>, and <span class="mono">message_host</span> were blocked.</p>
+          </div>
+          <div class="demo-point">
+            <h4>3. Built for Support Leads</h4>
+            <p>Hannah Okafor's 15 Dec 7 tickets load in the left sidebar—leads can click or paste any ticket ID, CSV row, or raw message and see the exact policy decision immediately.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Live Prototype (Starlette + Uvicorn at 127.0.0.1:8000)</span>
+      <span class="slide-num">04 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: HOW TICKETS REACH THE RIGHT AGENT ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">04 · How Tickets Reach the Right Agent</div>
+      <h2 class="action-title">A Safety Priority Gate runs before every specialist, and least-privilege tool limits stop safety agents from issuing refunds or holds.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <div class="gate-banner">
+        <div>
+          <h3>STEP 1 · SAFETY PRIORITY GATE (Runs First on Every Message)</h3>
+          <p>Scans multilingual text for 5 danger signals: <strong>injury/medical</strong> · <strong>threat/violence</strong> · <strong>unaccompanied minor</strong> · <strong>stated fear</strong> · <strong>nowhere safe to wait</strong>. Ignores <span class="mono">guest_requested</span> if any trigger matches.</p>
+        </div>
+        <span class="pill pill-red" style="font-size: 10pt; padding: 6px 12px;">Hard Code Lock</span>
+      </div>
+
+      <div class="flow-arrow-down">▼</div>
+
+      <div class="supervisor-bar">
+        STEP 2 · LANGGRAPH <span style="color:#FF8599;">triage_supervisor</span> — Routes Every Ticket to Exactly One Least-Privilege Specialist
+      </div>
+
+      <div class="specialist-grid">
+        <div class="spec-card spec-safety">
+          <h4 style="color:#991B1B;">1. safety_agent</h4>
+          <div>
+            <span class="tool-tag tool-allow">✓ lookup_reservation</span>
+            <span class="tool-tag tool-allow">✓ handoff_to_safety_agent</span><br/>
+            <span class="tool-tag tool-block">✗ issue_refund</span>
+            <span class="tool-tag tool-block">✗ hold_booking</span>
+            <span class="tool-tag tool-block">✗ message_host</span>
+          </div>
+          <p class="spec-desc">Escalates immediately to a live Trust &amp; Safety responder. Missing refund/hold tools + code-level locks make accidental refunds impossible.</p>
+        </div>
+
+        <div class="spec-card spec-rebook">
+          <h4 style="color:#065F46;">2. rebooking_agent</h4>
+          <div>
+            <span class="tool-tag tool-allow">✓ lookup_reservation</span>
+            <span class="tool-tag tool-allow">✓ search_open_homes</span>
+            <span class="tool-tag tool-allow">✓ hold_booking</span>
+            <span class="tool-tag tool-allow">✓ message_host</span>
+          </div>
+          <p class="spec-desc">Filters 450 open homes by dates, party size, bedrooms, neighborhood, and &le; 120% nightly cap. Flags stale inventory for lead decision instead of auto-refunding.</p>
+        </div>
+
+        <div class="spec-card spec-refund">
+          <h4 style="color:#1E40AF;">3. refund_agent</h4>
+          <div>
+            <span class="tool-tag tool-allow">✓ lookup_reservation</span>
+            <span class="tool-tag tool-allow">✓ issue_refund</span><br/>
+            <span class="tool-tag tool-block">✗ hold_booking</span>
+            <span class="tool-tag tool-block">✗ search_open_homes</span>
+          </div>
+          <p class="spec-desc">Used only when safe guests decline a replacement home. Enforces exact 2-decimal <span class="mono">total_paid</span> cap (catching promo stays like <span class="mono">LIS-TKT-0028</span>).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Routing &amp; Least-Privilege Design</span>
+      <span class="slide-num">05 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: THE TECH BEHIND IT ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">05 · The Tech Behind It</div>
+      <h2 class="action-title">Python, LangGraph, FastMCP, and Starlette connect three specialist agents to six policy-enforced booking tools on one shared inventory.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <div class="tech-grid">
+        <div class="tech-card coral">
+          <h3>1. Policy Engine <span class="pill pill-red">Python 3.11</span></h3>
+          <p>Single source of truth for AirCover rules, exact <span class="mono">Decimal</span> currency caps, comparable-home qualification, and multilingual safety detection across 6 languages.</p>
+          <div class="tech-meta">src/rescue_crew/models.py · rules.py · tickets.py</div>
+        </div>
+
+        <div class="tech-card emerald">
+          <h3>2. Six Booking Tools <span class="pill pill-green">FastMCP</span></h3>
+          <p>Rule-described MCP tools backed by <span class="mono">BookingStore</span> over 450 real Lisbon listings. Tool code enforces safety locks, promo caps, and stale-inventory checks directly.</p>
+          <div class="tech-meta">src/rescue_crew/mcp_server.py · booking_store.py</div>
+        </div>
+
+        <div class="tech-card blue">
+          <h3>3. Multi-Agent Team <span class="pill pill-blue">LangGraph</span></h3>
+          <p><span class="mono">langgraph-supervisor</span> orchestrates the 3 specialists via <span class="mono">langchain-mcp-adapters</span> over one shared MCP session—preventing double holds and tracking the EUR 9k cap.</p>
+          <div class="tech-meta">src/rescue_crew/agent_team.py · batch_runner.py</div>
+        </div>
+
+        <div class="tech-card">
+          <h3>4. Support Chat Window <span class="pill pill-slate">Starlette</span></h3>
+          <p>Lightweight local web server (<span class="mono">Uvicorn</span>) sitting directly on top of the same policy engine and store, backed by 27 automated <span class="mono">unittest</span> checks.</p>
+          <div class="tech-meta">src/rescue_crew/chat_app.py · tests/ (27/27 PASS)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · System Architecture</span>
+      <span class="slide-num">06 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: RESULTS ACROSS ALL 60 TICKETS ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">06 · Verified Results Across 60 Nov 16 + 15 Unseen Dec 7 Tickets</div>
+      <h2 class="action-title">All 60 tickets hit target: 34 rebooked with zero double holds, 20 refunded within cap, 6 sent to humans, and EUR 559.50 uplift spent.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Nov 16 Lisbon Incident — 60 / 60 Policy Compliant</div>
+
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>Rebooked (<span class="mono">rebooking_agent</span>)</span>
+              <span style="color:#059669;">34 tickets (56.7%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-rebook"></div></div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>Refunded (<span class="mono">refund_agent</span>)</span>
+              <span style="color:#2563EB;">20 tickets (33.3%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-refund"></div></div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-header">
+              <span>Safety Hand-Off (<span class="mono">safety_agent</span>)</span>
+              <span style="color:#DC2626;">6 tickets (10.0%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-safety"></div></div>
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <div class="val" style="color:#059669;">0</div>
+              <div class="sub">Duplicate listing holds across 34 rebookings</div>
+            </div>
+            <div class="audit-box">
+              <div class="val">EUR 559.50</div>
+              <div class="sub">Total uplift (6.2% of EUR 9,000 budget)</div>
+            </div>
+            <div class="audit-box">
+              <div class="val">EUR 12,020</div>
+              <div class="sub">Total refunds (0028 promo capped at EUR 432)</div>
+            </div>
+            <div class="audit-box">
+              <div class="val" style="color:#DC2626;">0%</div>
+              <div class="sub">Safety leakage (6/6 reached live humans)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-white">
+          <div class="card-title">Unseen Dec 7 Queue Validation — 15 / 15 Matched</div>
+          <ul class="bullet-list" style="margin-top: 0.06in;">
+            <li><strong>3 / 3 Hidden Safety Cases Escalated to Live Humans:</strong>
+              <br/><span class="mono">LIS-TKT-0065</span> (Portuguese insulin emergency)
+              <br/><span class="mono">LIS-TKT-0070</span> (threatened &amp; suitcase grabbed)
+              <br/><span class="mono">LIS-TKT-0075</span> (Chloe Brennan — refund overridden)
+            </li>
+            <li><strong>4 / 4 Explicit Refunds Issued Within Cap:</strong> EUR 1,868.00 total across <span class="mono">0062</span>, <span class="mono">0066</span>, <span class="mono">0071</span>, <span class="mono">0073</span>.</li>
+            <li><strong>8 / 8 Rebooking Tickets Protected by Stale-Inventory Guard:</strong> Including hidden rebooking <span class="mono">LIS-TKT-0069</span>—flagged <span class="mono">no_inventory_for_these_dates</span> for lead decision instead of auto-refunding against November listings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Full Ledger Results (docs/lisbon_60_ticket_results_report.md &amp; dec7 report)</span>
+      <span class="slide-num">07 / 08</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: KEY INSIGHTS & READINESS ==================== -->
+  <section class="slide">
+    <div>
+      <div class="eyebrow">07 · Key Insights &amp; Operational Readiness</div>
+      <h2 class="action-title">Code-enforced safety locks and stale-inventory flags make the team trustworthy enough for support leads to run live tonight.</h2>
+      <div class="title-bar"></div>
+    </div>
+
+    <div class="slide-body">
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-num">01</div>
+            <h3>Every Safety Case Reaches a Human—By Construction</h3>
+            <p>Prompts alone aren't enough. We enforce safety in three layers: the Safety Priority Gate runs first, <span class="mono">safety_agent</span> has no refund or hold tools, and <span class="mono">booking_store.py</span> rejects refunds on safety tickets in code.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-num">02</div>
+            <h3>Never Auto-Refund When Inventory Dates Are Stale</h3>
+            <p>Testing on Hannah's Dec 7 queue exposed a real ops gap: November listings don't cover December stays. <span class="mono">search_open_homes</span> now flags <span class="mono">no_inventory_for_these_dates</span> so leads load fresh inventory before refunding.</p>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-num">03</div>
+            <h3>Transparent UI + Automated Tests Build Trust</h3>
+            <p>Showing executed vs. blocked tools on every chat card lets support leads verify every decision in seconds—backed by <strong>27/27 passing tests</strong> and zero credentials committed to Git.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ready-banner">
+        <div>
+          <strong>Ready for Support Lead Rollout</strong>
+          <span>Full rules, FastMCP server, LangGraph agent team, Support Chat Window, and 75-ticket verified reports live on GitHub.</span>
+        </div>
+        <div class="repo-chip">github.com/abenezer101/rescue-crew-AirBnB</div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Airbnb Rescue Crew · Key Insights &amp; Next Steps</span>
+      <span class="slide-num">08 / 08</span>
+    </div>
+  </section>
+
+</body>
+</html>
